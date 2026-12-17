@@ -1,0 +1,152 @@
+<!doctype html>
+<!--
+  CV source — edit this file, then run `npm run cv` to regenerate public/cv.pdf
+  (the file behind the site's "Download CV" button). A4, two pages.
+  Typeface: Carlito (metric-compatible with Calibri, the original Word font).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mostafa Soliman — CV</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=block">
+<style>
+  @page { size: A4; margin: 10mm 12.5mm 10mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font: 10pt/1.26 Carlito, Calibri, "Segoe UI", Arial, sans-serif;
+    color: #111;
+  }
+  a { color: #0b57c2; }
+  b, strong { font-weight: 700; }
+
+  header { text-align: center; margin-bottom: 6pt; }
+  header h1 { font-size: 17pt; margin: 0 0 2pt; font-weight: 700; }
+  header .role { font-size: 11pt; color: #333; }
+  header .focus { font-size: 9.6pt; color: #555; }
+  header .contact { margin-top: 3pt; }
+  header .open { font-weight: 700; margin-top: 1pt; }
+  header .sep { color: #777; padding: 0 3pt; }
+
+  h2 {
+    /* no letter-spacing: CV parsers (ATS) split spaced capitals into separate letters */
+    font-size: 10.6pt; font-weight: 700; text-transform: uppercase;
+    margin: 8pt 0 4pt; padding-bottom: 2pt; border-bottom: 1px solid #222;
+  }
+  p { margin: 0; }
+
+  .job { margin-bottom: 5pt; }
+  .job-head { display: flex; justify-content: space-between; gap: 12pt; font-weight: 700; }
+  .job-head .when { font-weight: 400; white-space: nowrap; }
+  .job-sub { font-style: italic; color: #333; margin-bottom: 2pt; }
+  ul { margin: 0; padding-left: 15pt; }
+  li { margin: 0 0 1.5pt; }
+
+  .project { margin-bottom: 4pt; break-inside: avoid; }
+  .project .stack { color: #222; }
+  .project .desc { padding-left: 12pt; }
+
+  .skills p { margin-bottom: 1.5pt; }
+  .edu-head { display: flex; justify-content: space-between; font-weight: 700; }
+  .edu-head span { font-weight: 400; }
+  .muted { font-style: italic; color: #333; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Mostafa Soliman</h1>
+  <div class="role">Mobile Engineer — Flutter &amp; Dart <span class="sep">|</span> 3+ Years</div>
+  <div class="focus">Real-Time Systems · OCPP / EV Charging Infrastructure</div>
+  <div class="contact">+971 50 752 7265 <span class="sep">|</span> devmostafasoliman@gmail.com <span class="sep">|</span> Abu Dhabi, UAE</div>
+  <div class="open">Open to relocation · EU visa sponsorship</div>
+  <div>
+    <a href="https://www.linkedin.com/in/mostafa-elsayed-690148195/">LinkedIn</a> ·
+    <a href="https://github.com/engmostafasoliman">GitHub</a> ·
+    <a href="https://engmostafasoliman.github.io/Portfolio/">Portfolio</a>
+  </div>
+</header>
+
+<h2>Summary</h2>
+<p>Mobile engineer with 3+ years and six apps live on the App Store and Play Store, across EV charging, e-commerce, healthcare and rental. Build with Clean Architecture and Bloc/Cubit, work on real-time systems over WebSocket and Socket.IO — including a full OCPP 1.6J charging flow with live session state — handle end-to-end payment integration, unit-test critical paths with bloc_test and Mockito, and ship through automated CI/CD (Fastlane, Codemagic, GitHub Actions). Also ship production web with Next.js 15, and currently extending toward full-stack with Node.js.</p>
+
+<h2>Experience</h2>
+<div class="job">
+  <div class="job-head"><span>Flutter Engineer</span><span class="when">Jan 2025 – Present</span></div>
+  <div class="job-sub">Easy Touch IT Solutions (Al Manarah Holding Group), Abu Dhabi, UAE — EV charging infrastructure &amp; interactive display products</div>
+  <ul>
+    <li>Built and shipped <b>Easy Touch (EV Charging)</b>, the driver-facing app for an EV charging network, live on the App Store and Play Store. Implemented the full <b>OCPP 1.6J</b> charging flow over WebSocket: StartTransaction/StopTransaction lifecycle, live MeterValues streaming, connector state transitions (Available → Preparing → Charging → Finishing → Faulted), and Heartbeat-based liveness detection.</li>
+    <li>Designed the <b>session billing logic</b> on top of live meter readings — drivers start a session by target energy (kWh), by target spend, or open-ended against their in-app wallet balance, with automatic conversion between energy and cost and session termination at the correct threshold.</li>
+    <li>Built <b>session-state recovery for unreliable connectivity</b> — on WebSocket drop mid-charge, the app reconnects and reconciles live session state rather than losing or duplicating an active transaction.</li>
+    <li>Unit-tested Cubit state transitions and OCPP message handlers with <b>bloc_test</b> and <b>Mockito</b>, covering the charging state machine and its failure paths.</li>
+    <li>Built <b>Easy Touch (Interactive Display)</b>, the whiteboard application for the company's <b>75″/86″ interactive screen product</b> — freehand drawing at <b>60 FPS on embedded Android</b> using CustomPainter and the Canvas API, Riverpod for state, and Hive persisting vector paths for near-instant save/load. Integrated with an AI backend that recognises a sketch and returns the closest clean geometric shape.</li>
+    <li>Rebuilt and relaunched the <b>Quarak QR</b> app, replacing an outdated Play Store listing with a modern production release.</li>
+    <li>Shipped seven production websites with <b>Next.js 15</b>, including three bilingual AR/EN builds with full RTL — handled SEO, Google Search Console, and deployment. (<a href="https://almanaraholding.ae/en/">almanaraholding.ae</a> · <a href="https://diamondsword.ae/">diamondsword.ae</a> · <a href="https://futuregulf.ae/en/">futuregulf.ae</a> · <a href="https://easytouchuae.ae/">easytouchuae.ae</a> · <a href="https://dyfmotors.ae/">dyfmotors.ae</a> · <a href="https://commercialoxforduae.ae/">commercialoxforduae.ae</a> · <a href="https://westernbeach.ae/en/">westernbeach.ae</a>)</li>
+  </ul>
+</div>
+<div class="job">
+  <div class="job-head"><span>Mobile Application Developer</span><span class="when">Feb 2023 – Dec 2024</span></div>
+  <div class="job-sub">Esmos Tech, Cairo, Egypt — software outsourcing; white-label delivery for international clients</div>
+  <ul>
+    <li>Delivered production Flutter apps across e-commerce, healthcare and rental for international clients under white-label agreements, using Clean Architecture for modularity and testability.</li>
+    <li>Built offline-first data layers with <b>Hive</b> for NoSQL caching and <b>SQLite</b> for relational data, keeping listings and search responsive on poor connectivity and syncing on reconnect.</li>
+    <li>Built mapping and location features with Google Maps — custom markers, polylines, and location-driven screens.</li>
+    <li>Handled end-to-end payment integration and secure API communication, with multi-currency and localised payment support.</li>
+    <li>Built the Flutter client for an AI-driven fitness and nutrition product that generates per-user nutrition plans from workout data, integrating with a Node.js/MongoDB backend built by a separate team.</li>
+  </ul>
+</div>
+
+<h2>Selected Projects</h2>
+<div class="project">
+  <p><b>Easy Touch — EV Charging</b> <span class="stack">— Flutter, Cubit, Dio, WebSocket, OCPP 1.6J, Google Maps, bloc_test, Mockito</span>&nbsp; <a href="https://apps.apple.com/us/app/easy-touch/id6754902919">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.easytouch.app">Google Play</a></p>
+  <p class="desc">Real-time charger map and live session management for an Abu Dhabi charging network, with wallet-based and threshold-based billing over live MeterValues, and state recovery across connection drops.</p>
+</div>
+<div class="project">
+  <p><b>Tuhfa Kids</b> <span class="stack">— Flutter, Cubit, Clean Architecture, get_it, Drift / SQLite, audioplayers, Local Notifications, RTL</span>&nbsp; <a href="https://play.google.com/store/apps/details?id=com.gitmind.tohfiti">Play Store</a></p>
+  <p class="desc">Offline Tajweed app built on the classical Tuhfat al-Atfal matn, live on Google Play: a lesson → quiz → progress curriculum with audio playback and daily reminders, in a fully RTL Arabic UI. Clean Architecture (domain / data / presentation per feature) with Cubit and get_it, a custom Cubit-driven navigation stack, and a custom test harness.</p>
+</div>
+
+<div class="project">
+  <p><b>Smart Greenhouse — Real-Time Device Control</b> <span class="stack">— Flutter, GetX, Socket.IO, MVC · 2023</span></p>
+  <p class="desc">Mobile control system for an automated greenhouse: live sensor telemetry (temperature, humidity, ultrasonic distance) streamed over Socket.IO, with lighting and climate actuators running on automatic rules or switched to manual override from the app. Built the full real-time control layer with low-latency command dispatch.</p>
+</div>
+<div class="project">
+  <p><b>GitMind</b> <span class="stack">— Flutter, Cubit, get_it, Firebase Auth, SQLite, Gemini AI, GitHub Actions</span>&nbsp; <a href="https://github.com/engmostafasoliman/GitMind">GitHub · Open source</a></p>
+  <p class="desc">GitHub repository explorer with AI summaries and a context-aware chat assistant. Clean Architecture with unit-tested Cubits across cooldown and rate-limit states; cut summary prompt tokens by ~50%, handled 429 rate limits with countdown and auto-retry, and set up a GitHub Actions pipeline distributing dev builds via Firebase App Distribution.</p>
+</div>
+<div class="project">
+  <p><b>Innvii Rent</b> <span class="stack">— Flutter, GetX, GetStorage, MVC</span>&nbsp; <a href="https://apps.apple.com/us/app/innvii-rent-a-car/id6444955419">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.Innvii.rent">Play Store</a></p>
+  <p class="desc">Car rental app with an offline-first listing layer — vehicle catalogue and pricing cached locally so browsing and search stay responsive on poor connectivity, syncing on reconnect.</p>
+</div>
+<div class="project">
+  <p><b>Quarak QR</b> <span class="stack">— Flutter, Dart</span>&nbsp; <a href="https://play.google.com/store/apps/details?id=com.qrapp.qrapp">Play Store</a></p>
+  <p class="desc">Full rebuild and relaunch, replacing an outdated listing with a modern production release.</p>
+</div>
+<div class="project">
+  <p><b>AI-Driven Fitness &amp; Nutrition</b> <span class="stack">— Flutter, Cubit, Dio, MVVM · Client project</span></p>
+  <p class="desc">Flutter client generating per-user nutrition plans from workout data, integrated with a Node.js/MongoDB backend built by a separate team.</p>
+</div>
+
+<h2>Technical Skills</h2>
+<div class="skills">
+  <p><b>Mobile:</b> Flutter, Dart — mobile and embedded Android; App Store &amp; Play Store publishing</p>
+  <p><b>Architecture &amp; State:</b> Clean Architecture, MVVM, MVC; Bloc &amp; Cubit, Riverpod, GetX</p>
+  <p><b>Real-Time &amp; APIs:</b> OCPP 1.6J, WebSocket, Socket.IO, REST, Dio, Retrofit</p>
+  <p><b>Testing:</b> flutter_test, bloc_test, Mockito, TDD, unit testing</p>
+  <p><b>CI/CD:</b> Fastlane, Codemagic, GitHub Actions, Firebase App Distribution</p>
+  <p><b>Storage:</b> Hive, SQLite, GetStorage, Shared Preferences, Firebase</p>
+  <p><b>Web &amp; Backend:</b> Next.js 15, React, Tailwind CSS, Node.js, MongoDB</p>
+  <p><b>Tools:</b> Git, GitHub, Figma, Android Studio, Xcode; Claude Code, Cursor</p>
+</div>
+
+<h2>Education</h2>
+<div class="edu-head">B.Sc. Computer Science <span>2019 – 2023</span></div>
+<p class="muted">Misr Higher Institute for Commerce and Computers (Computer Science), Mansoura, Egypt</p>
+<p>Currently learning Node.js and backend fundamentals.</p>
+
+<h2>Languages</h2>
+<p>Arabic (native), English (B2)</p>
+
+</body>
+</html>
