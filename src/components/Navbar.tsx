@@ -8,7 +8,7 @@
 // WhatsApp number and location; it scrolls away while the header stays sticky.
 import { useEffect, useState } from 'react'
 import { MapPin, Menu, MessageCircle, Send } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { asset, cn } from '@/lib/utils'
 import { profile } from '@/data/profile'
 import { ThemeToggle } from './ThemeToggle'
 import { MobileMenu, type NavLink } from './MobileMenu'
@@ -78,9 +78,14 @@ export default function Navbar() {
           href="#main"
           className="flex items-center gap-2 font-bold text-neutral-900 dark:text-white"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-copper-500 to-sand-600 font-mono text-sm font-bold text-white">
-            ME
-          </span>
+          <img
+            src={asset('images/avatar.jpg')}
+            alt=""
+            width={36}
+            height={36}
+            className="h-9 w-9 rounded-xl object-cover ring-2 ring-copper-500/70"
+            draggable={false}
+          />
           <span className="hidden min-[400px]:inline">{profile.name}</span>
         </a>
 
