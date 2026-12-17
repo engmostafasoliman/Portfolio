@@ -1,5 +1,6 @@
 // ── About ────────────────────────────────────────────────────────────────────
-// Short bio paragraph (from profile.about) plus a compact "quick facts" grid.
+// Short bio paragraph (from profile.about) plus a compact "quick facts" grid
+// (2 columns; the first fact, Role, spans the full width).
 import { Section } from './Section'
 import { Reveal } from './Reveal'
 import { useProfile } from '@/i18n/content'
@@ -20,7 +21,7 @@ export default function About() {
         <Reveal delay={0.1}>
           <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-200 dark:border-neutral-800 dark:bg-neutral-800">
             {t.about.facts.map((f) => (
-              <div key={f.label} className="bg-white p-4 dark:bg-neutral-900">
+              <div key={f.label} className="bg-white p-4 first:col-span-2 dark:bg-neutral-900">
                 <dt className="text-xs uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                   {f.label}
                 </dt>
