@@ -5,7 +5,7 @@
 // Tech names, store names and OCPP message names stay in English on purpose.
 
 const en = {
-  meta: { title: 'Mostafa Soliman — Mobile Engineer' },
+  meta: { title: 'Mostafa Soliman — Software Engineer (Flutter & AI-assisted MERN)' },
   skip: 'Skip to content',
   nav: {
     about: 'About',
@@ -37,7 +37,7 @@ const en = {
   },
   splash: {
     hello: "Hello, I'm",
-    role: 'Flutter Mobile Engineer',
+    role: 'Software Engineer · Flutter & MERN',
     launching: 'launching portfolio…',
     skip: 'Click, tap, or press any key to skip',
   },
@@ -45,10 +45,10 @@ const en = {
     eyebrow: 'About',
     title: 'A bit about me',
     facts: [
-      { label: 'Role', value: 'Mobile Engineer (3+ yrs)' },
+      { label: 'Role', value: 'Software Engineer (3+ yrs)' },
       { label: 'Based in', value: 'Abu Dhabi, UAE' },
       { label: 'Open to', value: 'relocation' },
-      { label: 'Stack', value: 'Flutter + MERN' },
+      { label: 'Stack', value: 'Flutter + MERN (AI-assisted)' },
     ],
   },
   projects: {
@@ -204,7 +204,7 @@ const en = {
       { value: '5', label: 'apps on the stores' },
       { value: '7', label: 'websites shipped' },
     ],
-    now: "Now: owns web and mobile at Al Manarah Holding — MERN + TypeScript for the group's websites, Flutter for its apps.",
+    now: "Now: owns web and mobile at Al Manarah Holding — Flutter apps hands-on, and the group's websites built AI-first on MERN + TypeScript.",
     apps: 'Live apps',
     stack: 'Core stack',
     experience: 'Experience',
@@ -223,7 +223,7 @@ const en = {
 export type Strings = typeof en
 
 const ar: Strings = {
-  meta: { title: 'مصطفى سليمان — مهندس تطبيقات موبايل' },
+  meta: { title: 'مصطفى سليمان — مهندس برمجيات (Flutter و MERN بمساعدة الذكاء الاصطناعي)' },
   skip: 'انتقل إلى المحتوى',
   nav: {
     about: 'نبذة',
@@ -255,7 +255,7 @@ const ar: Strings = {
   },
   splash: {
     hello: 'مرحبًا، أنا',
-    role: 'مهندس تطبيقات Flutter',
+    role: 'مهندس برمجيات · Flutter و MERN',
     launching: 'جارٍ تشغيل الملف التعريفي…',
     skip: 'انقر أو المس أو اضغط أي زر للتخطّي',
   },
@@ -263,10 +263,10 @@ const ar: Strings = {
     eyebrow: 'نبذة',
     title: 'نبذة عنّي',
     facts: [
-      { label: 'الدور', value: 'مهندس موبايل (+3 سنوات)' },
+      { label: 'الدور', value: 'مهندس برمجيات (+3 سنوات)' },
       { label: 'المقرّ', value: 'أبوظبي، الإمارات' },
       { label: 'منفتح على', value: 'الانتقال' },
-      { label: 'التقنيات', value: 'Flutter و MERN' },
+      { label: 'التقنيات', value: 'Flutter و MERN (بمساعدة الذكاء الاصطناعي)' },
     ],
   },
   projects: {
@@ -422,7 +422,7 @@ const ar: Strings = {
       { value: '5', label: 'تطبيقات على المتاجر' },
       { value: '7', label: 'مواقع منشورة' },
     ],
-    now: 'حاليًا: يتولّى الويب والموبايل في مجموعة المنارة القابضة — MERN و TypeScript لمواقع المجموعة، و Flutter لتطبيقاتها.',
+    now: 'حاليًا: يتولّى الويب والموبايل في مجموعة المنارة القابضة — تطبيقات Flutter بكتابة مباشرة، ومواقع المجموعة على MERN و TypeScript بأسلوب يعتمد على الذكاء الاصطناعي.',
     apps: 'تطبيقات منشورة',
     stack: 'التقنيات الأساسية',
     experience: 'الخبرات',

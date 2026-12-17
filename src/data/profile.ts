@@ -24,7 +24,7 @@ export type Profile = {
 
 export const profile: Profile = {
   name: 'Mostafa Soliman',
-  role: 'Mobile Engineer — Flutter & Dart',
+  role: 'Software Engineer — Flutter & AI-assisted full-stack (MERN)',
   tagline:
     'Flutter developer with 3+ years building real-time systems — I built the OCPP-based driver app for an EV charging network launching across Abu Dhabi, one of five apps live on the App Store & Play Store.',
   location: 'Abu Dhabi, UAE',
@@ -32,7 +32,7 @@ export const profile: Profile = {
   email: 'devmostafasoliman@gmail.com',
   whatsapp: '+971507527265',
   about:
-    "I'm a Flutter developer based in Abu Dhabi with 3+ years building and shipping production apps. I work with Clean Architecture and Bloc/Cubit, handle real-time features over WebSocket and OCPP, and cover the critical paths with bloc_test and Mockito. Claude Code and Cursor are part of my daily workflow. At Al Manarah Holding I now handle both sides: the MERN stack with TypeScript for the group's websites and Flutter for its apps.",
+    "I'm a Flutter developer based in Abu Dhabi with 3+ years building and shipping production apps. I work with Clean Architecture and Bloc/Cubit, handle real-time features over WebSocket and OCPP, and cover the critical paths with bloc_test and Mockito. Claude Code and Cursor are part of my daily workflow. At Al Manarah Holding I now own both sides: Flutter apps written hands-on, and the group's websites built AI-first on the MERN stack with TypeScript — I own the requirements, architecture, code review, testing and deployment.",
   photo: 'me-pic.jpg',
   cv: 'cv.pdf',
   links: {
@@ -41,12 +41,12 @@ export const profile: Profile = {
   },
   ar: {
     name: 'مصطفى سليمان',
-    role: 'مهندس تطبيقات موبايل — Flutter و Dart',
+    role: 'مهندس برمجيات — Flutter وتطوير شامل (MERN) بمساعدة الذكاء الاصطناعي',
     tagline:
       'مطوّر Flutter بخبرة تزيد عن 3 سنوات في بناء الأنظمة اللحظية — طوّرت تطبيق السائقين المبني على بروتوكول OCPP لشبكة شحن سيارات كهربائية تنطلق في أبوظبي، وهو واحد من خمسة تطبيقات منشورة على App Store و Play Store.',
     location: 'أبوظبي، الإمارات',
     relocation: 'مستعد للانتقال',
     about:
-      'أنا مطوّر Flutter مقيم في أبوظبي، بخبرة تزيد عن 3 سنوات في بناء تطبيقات إنتاجية ونشرها. أعمل بمعمارية Clean Architecture مع Bloc/Cubit، وأبني الميزات اللحظية عبر WebSocket وبروتوكول OCPP، وأغطّي المسارات الحرجة باختبارات bloc_test و Mockito. أستخدم Claude Code و Cursor في عملي اليومي، وأتولّى حاليًا في مجموعة المنارة القابضة الجانبين معًا: مكدّس MERN مع TypeScript لمواقع المجموعة، و Flutter لتطبيقاتها.',
+      'أنا مطوّر Flutter مقيم في أبوظبي، بخبرة تزيد عن 3 سنوات في بناء تطبيقات إنتاجية ونشرها. أعمل بمعمارية Clean Architecture مع Bloc/Cubit، وأبني الميزات اللحظية عبر WebSocket وبروتوكول OCPP، وأغطّي المسارات الحرجة باختبارات bloc_test و Mockito. أستخدم Claude Code و Cursor في عملي اليومي، وأتولّى حاليًا في مجموعة المنارة القابضة الجانبين معًا: تطبيقات Flutter أكتبها بنفسي، ومواقع المجموعة على مكدّس MERN مع TypeScript بأسلوب يعتمد على الذكاء الاصطناعي، وأتحمّل المتطلبات والمعمارية ومراجعة الكود والاختبار والنشر.',
   },
 }

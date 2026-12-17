@@ -39,9 +39,9 @@ export const skills: SkillGroup[] = [
     ar: { category: 'التخزين' },
   },
   {
-    category: 'Web & Backend',
+    category: 'Web & Backend (AI-assisted)',
     items: ['Next.js 15', 'React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB'],
-    ar: { category: 'الويب والخوادم' },
+    ar: { category: 'الويب والخوادم (بمساعدة الذكاء الاصطناعي)' },
   },
   {
     category: 'Tools',

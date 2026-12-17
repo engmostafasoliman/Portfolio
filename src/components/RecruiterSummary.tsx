@@ -15,7 +15,7 @@ const OPEN_EVENT = 'portfolio:open-summary'
 export const openSummary = () => window.dispatchEvent(new Event(OPEN_EVENT))
 
 // The stack a hiring manager scans for, in order (all appear in data/skills.ts).
-const CORE_STACK = ['Flutter', 'Dart', 'Clean Architecture', 'Bloc / Cubit', 'Riverpod', 'bloc_test', 'Mockito', 'WebSocket', 'OCPP 1.6J', 'Dio', 'Hive', 'Firebase', 'CI/CD', 'MERN', 'TypeScript', 'Node.js', 'Next.js 15']
+const CORE_STACK = ['Flutter', 'Dart', 'Clean Architecture', 'Bloc / Cubit', 'Riverpod', 'bloc_test', 'Mockito', 'WebSocket', 'OCPP 1.6J', 'Dio', 'Hive', 'Firebase', 'CI/CD', 'MERN (AI-assisted)', 'TypeScript', 'Next.js 15']
 
 export function RecruiterSummary() {
   const reduce = useReducedMotion()
