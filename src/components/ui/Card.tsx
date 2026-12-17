@@ -8,8 +8,8 @@ export function Card({ children, className }: { children: ReactNode; className?:
     <div
       className={cn(
         'rounded-2xl border bg-white shadow-sm transition-all duration-300 hover:-translate-y-1',
-        'border-slate-200 hover:border-blue-300 hover:shadow-lg hover:shadow-blue-500/5',
-        'dark:border-slate-800 dark:bg-slate-900/50 dark:hover:border-blue-500/40 dark:hover:shadow-blue-500/10',
+        'border-neutral-200 hover:border-copper-300 hover:shadow-lg hover:shadow-copper-500/5',
+        'dark:border-neutral-800 dark:bg-neutral-900/50 dark:hover:border-copper-500/40 dark:hover:shadow-copper-500/10',
         className,
       )}
     >

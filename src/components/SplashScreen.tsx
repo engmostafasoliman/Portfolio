@@ -1,20 +1,63 @@
 // ── SplashScreen ─────────────────────────────────────────────────────────────
-// A brief intro overlay shown on first paint: the "ME" mark and name animate in,
-// then the whole layer fades out to reveal the page. Locks scroll while visible
-// and collapses to a near-instant flash when reduced motion is requested.
+// Intro overlay styled as a phone "booting" the portfolio: the device rises in,
+// its screen lights up with a status bar, the "ME" app icon pops, the name and
+// role type in, and a launch bar fills — then the phone zooms toward the viewer
+// and fades to reveal the page.
+// • Plays once per browser session (sessionStorage), so in-page reloads and
+//   return visits in the same tab aren't slowed down.
+// • Any click, tap, or key press skips it.
+// • Under reduced motion it shows the finished screen briefly, with no movement.
+// • Locks page scroll while visible.
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion, type Variants } from 'framer-motion'
+import { BatteryFull, Signal, Wifi } from 'lucide-react'
 import { profile } from '@/data/profile'
+
+const SEEN_KEY = 'intro-seen'
+const DURATION_MS = 2900
+const REDUCED_DURATION_MS = 700
+
+function alreadySeen(): boolean {
+  try {
+    return window.sessionStorage.getItem(SEEN_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+function markSeen() {
+  try {
+    window.sessionStorage.setItem(SEEN_KEY, '1')
+  } catch {
+    /* storage unavailable (private mode etc.) — the intro just plays again */
+  }
+}
+
+/** "9:41"-style clock for the status bar, from the visitor's local time. */
+function clock(): string {
+  const d = new Date()
+  return `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`
+}
 
 export function SplashScreen() {
   const reduce = useReducedMotion()
-  const [visible, setVisible] = useState(true)
+  const [visible, setVisible] = useState(() => !alreadySeen())
+  const [time] = useState(clock)
 
+  // Auto-dismiss after the sequence; any click/tap/key skips immediately.
   useEffect(() => {
-    // Hold the splash briefly, then dismiss (much shorter under reduced motion).
-    const timeout = window.setTimeout(() => setVisible(false), reduce ? 400 : 1600)
-    return () => window.clearTimeout(timeout)
-  }, [reduce])
+    if (!visible) return
+    markSeen()
+    const dismiss = () => setVisible(false)
+    const timeout = window.setTimeout(dismiss, reduce ? REDUCED_DURATION_MS : DURATION_MS)
+    window.addEventListener('keydown', dismiss)
+    window.addEventListener('pointerdown', dismiss)
+    return () => {
+      window.clearTimeout(timeout)
+      window.removeEventListener('keydown', dismiss)
+      window.removeEventListener('pointerdown', dismiss)
+    }
+  }, [visible, reduce])
 
   // Lock page scroll while the overlay covers the content.
   useEffect(() => {
@@ -26,62 +69,137 @@ export function SplashScreen() {
     }
   }, [visible])
 
+  // Screen content steps in after the phone has landed (instant under reduced motion).
+  const step = (delay: number): Variants => ({
+    hidden: { opacity: 0, y: reduce ? 0 : 10 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.4, delay: reduce ? 0 : delay, ease: 'easeOut' } },
+  })
+
   return (
     <AnimatePresence>
       {visible && (
         <motion.div
           aria-hidden="true"
-          className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-white dark:bg-slate-950"
+          className="fixed inset-0 z-[200] flex cursor-pointer items-center justify-center overflow-hidden bg-neutral-100 dark:bg-neutral-950"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.5, ease: 'easeInOut' }}
+          transition={{ duration: 0.45, ease: 'easeInOut' }}
         >
-          <motion.span
-            className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 to-sky-600 font-mono text-2xl font-bold text-white shadow-lg shadow-blue-500/30"
-            initial={{ opacity: 0, scale: reduce ? 1 : 0.8, y: reduce ? 0 : 8 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: 'easeOut' }}
-          >
-            ME
-          </motion.span>
+          {/* Warm glow behind the device */}
+          <div className="pointer-events-none absolute h-[28rem] w-[28rem] rounded-full bg-gradient-to-br from-copper-500/25 to-sand-500/15 blur-3xl dark:from-copper-500/20 dark:to-sand-500/10" />
 
-          {/* Name reveals one letter at a time (whole-word fade under reduced motion). */}
-          <motion.p
-            className="text-gradient mt-5 text-lg font-semibold"
-            aria-label={profile.name}
-            initial="hidden"
-            animate="visible"
-            variants={{
-              visible: {
-                transition: { staggerChildren: reduce ? 0 : 0.05, delayChildren: 0.2 },
-              },
-            }}
+          {/* Phone body: rises in, then zooms toward the viewer on exit */}
+          <motion.div
+            className="relative aspect-[230/470] h-[min(470px,78vh)] rounded-[2.75rem] bg-neutral-900 p-[10px] shadow-2xl shadow-black/40 ring-1 ring-neutral-700/60 dark:bg-neutral-800 dark:ring-neutral-600/50"
+            initial={{ opacity: 0, y: reduce ? 0 : 40, scale: reduce ? 1 : 0.92 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, scale: reduce ? 1 : 1.12 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
-            {profile.name.split('').map((char, i) => (
-              <motion.span
-                key={i}
-                className="inline-block"
-                variants={{
-                  hidden: { opacity: 0, y: reduce ? 0 : 12 },
-                  visible: { opacity: 1, y: 0, transition: { duration: 0.3, ease: 'easeOut' } },
-                }}
-              >
-                {char === ' ' ? ' ' : char}
-              </motion.span>
-            ))}
-          </motion.p>
+            {/* Side buttons */}
+            <span className="absolute -left-[3px] top-[22%] h-8 w-[3px] rounded-l bg-neutral-700" />
+            <span className="absolute -left-[3px] top-[32%] h-12 w-[3px] rounded-l bg-neutral-700" />
+            <span className="absolute -right-[3px] top-[28%] h-16 w-[3px] rounded-r bg-neutral-700" />
 
-          {/* Thin loading bar that sweeps once from left to right. */}
-          {!reduce && (
-            <div className="mt-6 h-0.5 w-40 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+            {/* Screen */}
+            <motion.div
+              className="relative flex h-full w-full flex-col overflow-hidden rounded-[2.2rem] bg-gradient-to-b from-neutral-900 via-neutral-950 to-black"
+              initial={{ filter: reduce ? 'brightness(1)' : 'brightness(0)' }}
+              animate={{ filter: 'brightness(1)' }}
+              transition={{ duration: 0.5, delay: reduce ? 0 : 0.35 }}
+            >
+              {/* Status bar + dynamic island */}
+              <div className="relative flex items-center justify-between px-6 pt-3 text-[11px] font-semibold text-white">
+                <span className="tabular-nums">{time}</span>
+                <span className="absolute left-1/2 top-2.5 h-[22px] w-[78px] -translate-x-1/2 rounded-full bg-black" />
+                <span className="flex items-center gap-1">
+                  <Signal className="h-3 w-3" />
+                  <Wifi className="h-3 w-3" />
+                  <BatteryFull className="h-3.5 w-3.5" />
+                </span>
+              </div>
+
+              {/* Intro content */}
               <motion.div
-                className="h-full bg-gradient-to-r from-blue-500 to-sky-500"
-                initial={{ x: '-100%' }}
-                animate={{ x: '0%' }}
-                transition={{ duration: 1.4, ease: 'easeInOut' }}
-              />
-            </div>
-          )}
+                className="flex flex-1 flex-col items-center justify-center px-5 text-center"
+                initial="hidden"
+                animate="visible"
+              >
+                <motion.span
+                  className="flex h-16 w-16 items-center justify-center rounded-[1.1rem] bg-gradient-to-br from-copper-500 to-sand-600 font-mono text-2xl font-bold text-white shadow-lg shadow-copper-500/40"
+                  variants={{
+                    hidden: { opacity: 0, scale: reduce ? 1 : 0.5 },
+                    visible: {
+                      opacity: 1,
+                      scale: 1,
+                      transition: reduce
+                        ? { duration: 0 }
+                        : { type: 'spring', stiffness: 260, damping: 16, delay: 0.7 },
+                    },
+                  }}
+                >
+                  ME
+                </motion.span>
+
+                <motion.p variants={step(1.05)} className="mt-6 text-xs uppercase tracking-[0.25em] text-neutral-400">
+                  Hello, I'm
+                </motion.p>
+
+                {/* Name types in letter by letter */}
+                <motion.p
+                  className="mt-1.5 text-xl font-bold text-white"
+                  aria-label={profile.name}
+                  variants={{
+                    hidden: {},
+                    visible: { transition: { staggerChildren: reduce ? 0 : 0.035, delayChildren: reduce ? 0 : 1.2 } },
+                  }}
+                >
+                  {profile.name.split('').map((char, i) => (
+                    <motion.span
+                      key={i}
+                      className="inline-block"
+                      variants={{
+                        hidden: { opacity: 0, y: reduce ? 0 : 8 },
+                        visible: { opacity: 1, y: 0, transition: { duration: 0.25, ease: 'easeOut' } },
+                      }}
+                    >
+                      {char === ' ' ? ' ' : char}
+                    </motion.span>
+                  ))}
+                </motion.p>
+
+                <motion.p variants={step(1.75)} className="text-gradient mt-1 text-sm font-semibold">
+                  Flutter Mobile Engineer
+                </motion.p>
+
+                {/* Launch progress, like an app finishing its first load */}
+                <motion.div variants={step(1.95)} className="mt-8 w-full max-w-[150px]">
+                  <div className="h-1 overflow-hidden rounded-full bg-neutral-800">
+                    <motion.div
+                      className="h-full rounded-full bg-gradient-to-r from-copper-500 to-sand-400"
+                      initial={{ width: reduce ? '100%' : '0%' }}
+                      animate={{ width: '100%' }}
+                      transition={{ duration: 0.75, delay: reduce ? 0 : 2.0, ease: 'easeInOut' }}
+                    />
+                  </div>
+                  <p className="mt-2 font-mono text-[10px] text-neutral-500">launching portfolio…</p>
+                </motion.div>
+              </motion.div>
+
+              {/* Home indicator */}
+              <span className="mx-auto mb-2 h-1 w-24 rounded-full bg-white/70" />
+            </motion.div>
+          </motion.div>
+
+          {/* Skip hint */}
+          <motion.p
+            className="absolute bottom-6 text-xs text-neutral-500 dark:text-neutral-400"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: reduce ? 0 : 0.8 }}
+          >
+            Click, tap, or press any key to skip
+          </motion.p>
         </motion.div>
       )}
     </AnimatePresence>

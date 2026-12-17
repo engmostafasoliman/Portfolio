@@ -1,5 +1,5 @@
 // ── CanvasBackground ─────────────────────────────────────────────────────────
-// Animated blue "particle network" painted on a full-viewport <canvas> fixed
+// Animated copper "particle network" painted on a full-viewport <canvas> fixed
 // behind all content. Deliberately subtle. Key behaviors:
 //   • theme-aware    – colors are read from a ref each frame and recolored on toggle
 //   • reduced-motion – draws a single static frame instead of animating
@@ -22,14 +22,14 @@ export function CanvasBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const { theme } = useTheme()
   // RGB triples read each frame so theme changes apply without restarting the loop.
-  const colorRef = useRef({ dot: '79,70,229', line: '99,102,241' })
+  const colorRef = useRef({ dot: '154,87,50', line: '184,109,63' })
   const redrawRef = useRef<(() => void) | null>(null)
 
   useEffect(() => {
     colorRef.current =
       theme === 'dark'
-        ? { dot: '96,165,250', line: '96,165,250' } // blue-400
-        : { dot: '37,99,235', line: '59,130,246' } // blue-600 / blue-500
+        ? { dot: '209,138,92', line: '209,138,92' } // copper-400
+        : { dot: '154,87,50', line: '184,109,63' } // copper-600 / copper-500
     // Repaint immediately so the toggle recolors even in reduced-motion mode
     // (where no animation loop is running to pick up the new colors).
     redrawRef.current?.()

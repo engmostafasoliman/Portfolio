@@ -29,7 +29,7 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <Card className="flex h-full flex-col overflow-hidden">
       {image && (
-        <div className="aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-slate-800">
+        <div className="aspect-[16/10] overflow-hidden bg-neutral-100 dark:bg-neutral-800">
           <img
             src={image}
             alt={`${project.title} preview`}
@@ -39,8 +39,8 @@ export function ProjectCard({ project }: { project: Project }) {
         </div>
       )}
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{project.title}</h3>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+        <h3 className="text-lg font-semibold text-neutral-900 dark:text-white">{project.title}</h3>
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
           {project.description}
         </p>
 
@@ -50,7 +50,7 @@ export function ProjectCard({ project }: { project: Project }) {
           ))}
         </div>
 
-        <div className="mt-5 border-t border-slate-200 pt-4 dark:border-slate-800">
+        <div className="mt-5 border-t border-neutral-200 pt-4 dark:border-neutral-800">
           {links.length > 0 ? (
             <div className="flex flex-wrap gap-2">
               {links.map(({ label, href, icon: Icon }) => (
@@ -59,7 +59,7 @@ export function ProjectCard({ project }: { project: Project }) {
                   href={href}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-blue-100 hover:text-blue-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-blue-500/20 dark:hover:text-blue-300"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-neutral-100 px-3 py-1.5 text-xs font-medium text-neutral-700 transition-colors hover:bg-copper-100 hover:text-copper-700 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-copper-500/20 dark:hover:text-copper-300"
                 >
                   <Icon className="h-3.5 w-3.5" />
                   {label}
@@ -68,8 +68,8 @@ export function ProjectCard({ project }: { project: Project }) {
               ))}
             </div>
           ) : (
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 dark:text-slate-500">
-              <span className="h-1.5 w-1.5 rounded-full bg-slate-300 dark:bg-slate-600" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-400 dark:text-neutral-500">
+              <span className="h-1.5 w-1.5 rounded-full bg-neutral-300 dark:bg-neutral-600" />
               No public link
             </span>
           )}

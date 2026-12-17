@@ -21,14 +21,14 @@ export function Section({ id, eyebrow, title, subtitle, children, className }: S
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <Reveal className="mb-12 max-w-2xl">
           {eyebrow && (
-            <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400">
+            <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-copper-600 dark:text-copper-400">
               {eyebrow}
             </p>
           )}
-          <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+          <h2 className="text-3xl font-bold tracking-tight text-neutral-900 dark:text-white sm:text-4xl">
             {title}
           </h2>
-          {subtitle && <p className="mt-3 text-slate-600 dark:text-slate-400">{subtitle}</p>}
+          {subtitle && <p className="mt-3 text-neutral-600 dark:text-neutral-400">{subtitle}</p>}
         </Reveal>
         {children}
       </div>

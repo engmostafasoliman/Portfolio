@@ -11,8 +11,8 @@ export default function Skills() {
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {skills.map((group, i) => (
           <Reveal key={group.category} delay={Math.min(i * 0.05, 0.25)} className="h-full">
-            <div className="h-full rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/50">
-              <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+            <div className="h-full rounded-2xl border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-900/50">
+              <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-copper-600 dark:text-copper-400">
                 {group.category}
               </h3>
               <div className="flex flex-wrap gap-1.5">

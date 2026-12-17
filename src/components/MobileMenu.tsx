@@ -52,7 +52,7 @@ export function MobileMenu({ open, onClose, links }: MobileMenuProps) {
           transition={{ duration: 0.2 }}
         >
           <div
-            className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm"
+            className="absolute inset-0 bg-neutral-900/40 backdrop-blur-sm"
             onClick={onClose}
             aria-hidden="true"
           />
@@ -66,14 +66,14 @@ export function MobileMenu({ open, onClose, links }: MobileMenuProps) {
             animate={{ x: 0 }}
             exit={{ x: reduce ? 0 : '100%' }}
             transition={{ type: 'tween', duration: 0.25, ease: 'easeOut' }}
-            className="absolute right-0 top-0 flex h-full w-72 max-w-[80%] flex-col gap-1 border-l border-slate-200 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-950"
+            className="absolute right-0 top-0 flex h-full w-72 max-w-[80%] flex-col gap-1 border-l border-neutral-200 bg-white p-6 shadow-xl dark:border-neutral-800 dark:bg-neutral-950"
           >
             <div className="mb-4 flex justify-end">
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close menu"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -83,7 +83,7 @@ export function MobileMenu({ open, onClose, links }: MobileMenuProps) {
                 key={link.id}
                 href={`#${link.id}`}
                 onClick={onClose}
-                className="rounded-xl px-4 py-3 text-base font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white"
+                className="rounded-xl px-4 py-3 text-base font-medium text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800 dark:hover:text-white"
               >
                 {link.label}
               </a>

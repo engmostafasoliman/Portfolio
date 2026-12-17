@@ -40,7 +40,7 @@ export default function Hero() {
 
           <motion.h1
             variants={item}
-            className="mt-6 text-4xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-5xl md:text-6xl"
+            className="mt-6 text-4xl font-bold tracking-tight text-neutral-900 dark:text-white sm:text-5xl md:text-6xl"
           >
             {profile.name}
           </motion.h1>
@@ -50,7 +50,7 @@ export default function Hero() {
 
           <motion.p
             variants={item}
-            className="mt-6 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-400 sm:text-lg"
+            className="mt-6 max-w-xl text-base leading-relaxed text-neutral-600 dark:text-neutral-400 sm:text-lg"
           >
             {profile.tagline}
           </motion.p>
@@ -78,9 +78,9 @@ export default function Hero() {
 
           <motion.p
             variants={item}
-            className="mt-8 inline-flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400"
+            className="mt-8 inline-flex items-center gap-2 text-sm text-neutral-500 dark:text-neutral-400"
           >
-            <MapPin className="h-4 w-4 text-blue-500" />
+            <MapPin className="h-4 w-4 text-copper-500" />
             {profile.location}
           </motion.p>
         </motion.div>
@@ -99,7 +99,7 @@ export default function Hero() {
           >
             <div
               aria-hidden="true"
-              className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-blue-500/30 to-sky-500/30 blur-xl"
+              className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-copper-500/30 to-sand-500/30 blur-xl dark:from-copper-500/20 dark:to-sand-500/10"
             />
             <img
               src={asset(profile.photo)}

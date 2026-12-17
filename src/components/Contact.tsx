@@ -16,12 +16,12 @@ export default function Contact() {
       subtitle="Open to full-time roles and interesting projects. The fastest way to reach me is email."
     >
       <Reveal>
-        <div className="flex flex-col items-start gap-6 rounded-2xl border border-slate-200 bg-white p-8 dark:border-slate-800 dark:bg-slate-900/50 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col items-start gap-6 rounded-2xl border border-neutral-200 bg-white p-8 dark:border-neutral-800 dark:bg-neutral-900/50 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-sm text-slate-500 dark:text-slate-400">Email me at</p>
+            <p className="text-sm text-neutral-500 dark:text-neutral-400">Email me at</p>
             <a
               href={`mailto:${profile.email}`}
-              className="text-lg font-semibold text-slate-900 hover:text-blue-600 dark:text-white dark:hover:text-blue-400"
+              className="text-lg font-semibold text-neutral-900 hover:text-copper-600 dark:text-white dark:hover:text-copper-400"
             >
               {profile.email}
             </a>

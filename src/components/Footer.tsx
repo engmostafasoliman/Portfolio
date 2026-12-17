@@ -15,7 +15,7 @@ export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="border-t border-slate-200 py-10 dark:border-slate-800">
+    <footer className="border-t border-neutral-200 py-10 dark:border-neutral-800">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 sm:px-6">
         <div className="flex gap-3">
           {socials.map(({ label, href, icon: Icon, external }) => (
@@ -24,13 +24,13 @@ export default function Footer() {
               href={href}
               aria-label={label}
               {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition-colors hover:border-blue-400 hover:text-blue-600 dark:border-slate-800 dark:text-slate-400 dark:hover:border-blue-500/60 dark:hover:text-white"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-neutral-200 text-neutral-600 transition-colors hover:border-copper-400 hover:text-copper-600 dark:border-neutral-800 dark:text-neutral-400 dark:hover:border-copper-500/60 dark:hover:text-white"
             >
               <Icon className="h-4 w-4" />
             </a>
           ))}
         </div>
-        <p className="text-sm text-slate-500 dark:text-slate-400">
+        <p className="text-sm text-neutral-500 dark:text-neutral-400">
           © {year} {profile.name}. Built with React, Vite &amp; Tailwind CSS.
         </p>
       </div>

@@ -23,7 +23,7 @@ const links: NavLink[] = [
 ]
 
 const ctaClass =
-  'inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-br from-blue-500 to-sky-600 font-semibold text-white shadow-sm shadow-blue-500/25 transition hover:from-blue-600 hover:to-sky-700 hover:shadow-md hover:shadow-blue-500/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500'
+  'inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-br from-copper-600 to-sand-600 font-semibold text-white shadow-sm shadow-copper-500/25 transition hover:from-copper-700 hover:to-sand-700 hover:shadow-md hover:shadow-copper-500/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sand-500'
 
 // "+971554663783" → "+971 55 466 3783" for display; wa.me needs digits only.
 const whatsappDigits = profile.whatsapp.replace(/\D/g, '')
@@ -43,7 +43,7 @@ export default function Navbar() {
 
   return (
     <>
-    <div className="relative z-40 border-b border-slate-200/70 bg-slate-50/80 text-xs text-slate-600 backdrop-blur dark:border-slate-800/70 dark:bg-slate-900/60 dark:text-slate-400">
+    <div className="relative z-40 border-b border-neutral-200/70 bg-neutral-50/80 text-xs text-neutral-600 backdrop-blur dark:border-neutral-800/70 dark:bg-neutral-900/60 dark:text-neutral-400">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-1.5 sm:px-6">
         <a
           href={`https://wa.me/${whatsappDigits}`}
@@ -66,7 +66,7 @@ export default function Navbar() {
       className={cn(
         'sticky top-0 z-40 transition-colors duration-300',
         scrolled
-          ? 'border-b border-slate-200 bg-white/85 backdrop-blur-lg dark:border-slate-800/80 dark:bg-slate-950/85'
+          ? 'border-b border-neutral-200 bg-white/85 backdrop-blur-lg dark:border-neutral-800/80 dark:bg-neutral-950/85'
           : 'border-b border-transparent bg-transparent',
       )}
     >
@@ -76,9 +76,9 @@ export default function Navbar() {
       >
         <a
           href="#main"
-          className="flex items-center gap-2 font-bold text-slate-900 dark:text-white"
+          className="flex items-center gap-2 font-bold text-neutral-900 dark:text-white"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-sky-600 font-mono text-sm font-bold text-white">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-copper-500 to-sand-600 font-mono text-sm font-bold text-white">
             ME
           </span>
           <span className="hidden min-[400px]:inline">{profile.name}</span>
@@ -89,7 +89,7 @@ export default function Navbar() {
             <a
               key={link.id}
               href={`#${link.id}`}
-              className="rounded-lg px-3 py-1.5 text-sm text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-white"
+              className="rounded-lg px-3 py-1.5 text-sm text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800/60 dark:hover:text-white"
             >
               {link.label}
             </a>
@@ -115,7 +115,7 @@ export default function Navbar() {
             aria-haspopup="dialog"
             aria-expanded={menuOpen}
             aria-controls={menuOpen ? 'mobile-menu' : undefined}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 text-slate-600 dark:border-slate-700 dark:text-slate-300"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-neutral-300 text-neutral-600 dark:border-neutral-700 dark:text-neutral-300"
           >
             <Menu className="h-5 w-5" />
           </button>
