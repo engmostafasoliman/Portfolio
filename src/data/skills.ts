@@ -40,7 +40,7 @@ export const skills: SkillGroup[] = [
   },
   {
     category: 'Web & Backend',
-    items: ['Next.js 15', 'React', 'Tailwind CSS', 'Node.js', 'MongoDB'],
+    items: ['Next.js 15', 'React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'MongoDB'],
     ar: { category: 'الويب والخوادم' },
   },
   {

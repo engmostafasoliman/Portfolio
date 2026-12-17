@@ -4,12 +4,16 @@
 // icon's position) and fills the details panel beside it with the description,
 // stack and store links. The dock holds real contact shortcuts. The home
 // indicator (or Escape) returns to the home screen.
+// Apps with excerpts in data/code.ts get a "Code" tab in the details panel
+// ("View as Dart"). Other parts of the page (the ⌘K palette) can open an app
+// by dispatching `openProject(id)`.
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
   BookOpen,
   Car,
   ChevronLeft,
+  Code2,
   Dumbbell,
   Github,
   Linkedin,
@@ -26,6 +30,8 @@ import { Section } from './Section'
 import { Reveal } from './Reveal'
 import { PhoneFrame } from './PhoneFrame'
 import { ProjectLinks } from './ProjectLinks'
+import { CodeView } from './CodeView'
+import { projectCode } from '@/data/code'
 import { Badge } from './ui/Badge'
 import { type Project } from '@/data/projects'
 import { profile } from '@/data/profile'
@@ -50,6 +56,13 @@ const iconFor = (p: Project) => ICONS[p.id] ?? { ...FALLBACK, label: p.title, la
 
 const COLS = 4
 
+const OPEN_EVENT = 'portfolio:open-project'
+/** Open an app by id from anywhere on the page (scrolls to the Projects section). */
+export function openProject(id: string, view: 'overview' | 'code' = 'overview') {
+  window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: { id, view } }))
+  document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
+}
+
 function AppIcon({ project, size = 'md' }: { project: Project; size?: 'md' | 'lg' }) {
   const { icon: Icon, tile, glyph } = iconFor(project)
   return (
@@ -71,7 +84,10 @@ export default function Projects() {
   const { t, lang, dir } = useLang()
   const [selected, setSelected] = useState(0)
   const [open, setOpen] = useState(false)
+  const [view, setView] = useState<'overview' | 'code'>('overview')
   const project = projects[selected]
+  const code = projectCode[project.id]
+  const showCode = view === 'code' && !!code
   const image = resolveImage(project.image)
 
   // Escape closes the open app, like swiping home.
@@ -82,10 +98,22 @@ export default function Projects() {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
-  const launch = (i: number) => {
+  const launch = (i: number, nextView: 'overview' | 'code' = 'overview') => {
     setSelected(i)
     setOpen(true)
+    setView(nextView)
   }
+
+  // openProject(id) from elsewhere on the page.
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const { id, view: v } = (e as CustomEvent<{ id: string; view: 'overview' | 'code' }>).detail
+      const i = projects.findIndex((p) => p.id === id)
+      if (i >= 0) launch(i, v)
+    }
+    window.addEventListener(OPEN_EVENT, onOpen)
+    return () => window.removeEventListener(OPEN_EVENT, onOpen)
+  }, [projects])
 
   // The app window grows out of its icon's spot on the grid (mirrored in RTL).
   const col = dir === 'rtl' ? COLS - 1 - (selected % COLS) : selected % COLS
@@ -236,12 +264,46 @@ export default function Projects() {
                 <h3 className="truncate text-2xl font-bold tracking-tight text-neutral-900 dark:text-white">{project.title}</h3>
               </div>
             </div>
-            <p className="mt-5 max-w-prose leading-relaxed text-neutral-600 dark:text-neutral-400">{project.description}</p>
-            <div className="mt-5 flex flex-wrap gap-1.5">
-              {project.tech.map((t) => (
-                <Badge key={t}>{t}</Badge>
-              ))}
-            </div>
+
+            {/* Overview / Code ("View as Dart") — only for apps with excerpts */}
+            {code && (
+              <div role="tablist" aria-label={t.code.tabs} className="mt-5 inline-flex rounded-xl bg-neutral-100 p-1 dark:bg-neutral-800/70">
+                {(['overview', 'code'] as const).map((v) => (
+                  <button
+                    key={v}
+                    type="button"
+                    role="tab"
+                    aria-selected={view === v}
+                    onClick={() => setView(v)}
+                    className={cn(
+                      'inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors',
+                      view === v
+                        ? 'bg-white text-neutral-900 shadow-sm dark:bg-neutral-950 dark:text-white'
+                        : 'text-neutral-500 hover:text-neutral-800 dark:text-neutral-400 dark:hover:text-neutral-200',
+                    )}
+                  >
+                    {v === 'code' && <Code2 className="h-4 w-4 text-copper-600 dark:text-copper-400" aria-hidden="true" />}
+                    {v === 'code' ? t.code.tab : t.code.overview}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {showCode ? (
+              <div className="mt-5">
+                <CodeView key={project.id} code={code} />
+                <p className="mt-3 text-xs text-neutral-500">{t.code.excerpt}</p>
+              </div>
+            ) : (
+              <>
+                <p className="mt-5 max-w-prose leading-relaxed text-neutral-600 dark:text-neutral-400">{project.description}</p>
+                <div className="mt-5 flex flex-wrap gap-1.5">
+                  {project.tech.map((t) => (
+                    <Badge key={t}>{t}</Badge>
+                  ))}
+                </div>
+              </>
+            )}
             <div className="mt-6 border-t border-neutral-200 pt-5 dark:border-neutral-800">
               <ProjectLinks project={project} />
             </div>
@@ -263,6 +325,12 @@ export default function Projects() {
                   )}
                 >
                   {p.title}
+                  {projectCode[p.id] && (
+                    <span title={t.code.hasCode}>
+                      <Code2 className="h-3.5 w-3.5 text-copper-600 dark:text-copper-400" aria-hidden="true" />
+                      <span className="sr-only">({t.code.hasCode})</span>
+                    </span>
+                  )}
                 </button>
               </li>
             ))}

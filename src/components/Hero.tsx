@@ -3,11 +3,12 @@
 // (View Projects / Download CV / Contact / WhatsApp), location, and the portrait. The
 // animated backdrop now lives in <CanvasBackground>, not here.
 import { motion, useReducedMotion, type Variants } from 'framer-motion'
-import { ArrowRight, Download, Mail, MapPin, MessageCircle } from 'lucide-react'
+import { ArrowRight, Download, Mail, MapPin, MessageCircle, Timer } from 'lucide-react'
 import { useProfile } from '@/i18n/content'
 import { useLang } from '@/i18n/lang'
 import { asset } from '@/lib/utils'
 import { Button } from './ui/Button'
+import { openSummary } from './RecruiterSummary'
 
 export default function Hero() {
   const reduce = useReducedMotion()
@@ -79,13 +80,21 @@ export default function Hero() {
             </Button>
           </motion.div>
 
-          <motion.p
-            variants={item}
-            className="mt-8 inline-flex items-center gap-2 text-sm text-neutral-500 dark:text-neutral-400"
-          >
-            <MapPin className="h-4 w-4 text-copper-500" />
-            {profile.location}
-          </motion.p>
+          <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-neutral-500 dark:text-neutral-400">
+            <span className="inline-flex items-center gap-2">
+              <MapPin className="h-4 w-4 text-copper-500" />
+              {profile.location}
+            </span>
+            {/* Recruiter mode: the whole profile on one screen */}
+            <button
+              type="button"
+              onClick={openSummary}
+              className="inline-flex items-center gap-1.5 rounded-full border border-copper-300 bg-copper-50 px-3 py-1 font-medium text-copper-700 transition-colors hover:border-copper-500 hover:bg-copper-100 dark:border-copper-500/40 dark:bg-copper-500/10 dark:text-copper-300 dark:hover:bg-copper-500/20"
+            >
+              <Timer className="h-4 w-4" aria-hidden="true" />
+              {t.recruiter.button}
+            </button>
+          </motion.div>
         </motion.div>
 
         <motion.div

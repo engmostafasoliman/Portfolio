@@ -18,6 +18,8 @@ import Experience from '@/components/Experience'
 import Skills from '@/components/Skills'
 import Contact from '@/components/Contact'
 import Footer from '@/components/Footer'
+import { CommandPalette } from '@/components/CommandPalette'
+import { RecruiterSummary } from '@/components/RecruiterSummary'
 
 /** Keyboard/screen-reader skip link — jumps straight to the content. */
 function SkipLink() {
@@ -58,6 +60,10 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+
+      {/* Overlays: ⌘K palette and the 60-second recruiter summary */}
+      <CommandPalette />
+      <RecruiterSummary />
       </LangProvider>
     </ThemeProvider>
   )

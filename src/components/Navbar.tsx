@@ -5,15 +5,20 @@
 // "Hire me" is a highlighted call-to-action that jumps to #contact; on desktop
 // it replaces the plain Contact link, on mobile it sits beside the hamburger
 // (the menu still lists Contact). A slim contact bar above the header shows the
-// WhatsApp number and location; it scrolls away while the header stays sticky.
+// WhatsApp number, relocation note and Abu Dhabi local time/status; it scrolls
+// away while the header stays sticky. The search button opens the ⌘K palette.
 import { useEffect, useState } from 'react'
-import { MapPin, Menu, MessageCircle, Send } from 'lucide-react'
+import { MapPin, Menu, MessageCircle, Search, Send } from 'lucide-react'
 import { asset, cn } from '@/lib/utils'
 import { useProfile } from '@/i18n/content'
 import { useLang } from '@/i18n/lang'
 import { LangToggle } from './LangToggle'
 import { ThemeToggle } from './ThemeToggle'
 import { MobileMenu, type NavLink } from './MobileMenu'
+import { LocalStatus } from './LocalStatus'
+import { openPalette } from './CommandPalette'
+
+const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
 
 const LINK_IDS = ['about', 'projects', 'demo', 'web', 'experience', 'skills', 'contact'] as const
 
@@ -51,11 +56,14 @@ export default function Navbar() {
         >
           <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{t.nav.whatsapp}</span>
-          <span className="font-mono tracking-tight" dir="ltr">{whatsappDisplay}</span>
+          <span className="whitespace-nowrap font-mono tracking-tight" dir="ltr">{whatsappDisplay}</span>
         </a>
-        <span className="hidden items-center gap-1.5 sm:inline-flex">
-          <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-          {profile.location} · {profile.relocation}
+        <span className="flex min-w-0 items-center gap-3">
+          <span className="hidden items-center gap-1.5 md:inline-flex">
+            <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+            {profile.relocation}
+          </span>
+          <LocalStatus className="shrink-0 whitespace-nowrap" />
         </span>
       </div>
     </div>
@@ -101,6 +109,16 @@ export default function Navbar() {
             {t.nav.hire}
           </a>
           <div className="ms-2 flex items-center gap-2">
+            <button
+              type="button"
+              onClick={openPalette}
+              aria-label={t.palette.open}
+              aria-keyshortcuts={isMac ? 'Meta+K' : 'Control+K'}
+              className="inline-flex h-9 items-center gap-2 rounded-lg border border-neutral-300 px-2.5 text-sm text-neutral-500 transition-colors hover:border-copper-400 hover:text-neutral-800 dark:border-neutral-700 dark:text-neutral-400 dark:hover:text-white"
+            >
+              <Search className="h-4 w-4" aria-hidden="true" />
+              <kbd className="font-mono text-[11px]" dir="ltr">{isMac ? '⌘K' : 'Ctrl K'}</kbd>
+            </button>
             <LangToggle />
             <ThemeToggle />
           </div>
@@ -110,6 +128,14 @@ export default function Navbar() {
           <a href="#contact" className={cn(ctaClass, 'h-9 px-3 text-sm')}>
             {t.nav.hire}
           </a>
+          <button
+            type="button"
+            onClick={openPalette}
+            aria-label={t.palette.open}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-neutral-300 text-neutral-600 dark:border-neutral-700 dark:text-neutral-300"
+          >
+            <Search className="h-4 w-4" />
+          </button>
           <LangToggle />
           <ThemeToggle />
           <button
