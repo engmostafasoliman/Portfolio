@@ -4,12 +4,15 @@
 // animated backdrop now lives in <CanvasBackground>, not here.
 import { motion, useReducedMotion, type Variants } from 'framer-motion'
 import { ArrowRight, Download, Mail, MapPin, MessageCircle } from 'lucide-react'
-import { profile } from '@/data/profile'
+import { useProfile } from '@/i18n/content'
+import { useLang } from '@/i18n/lang'
 import { asset } from '@/lib/utils'
 import { Button } from './ui/Button'
 
 export default function Hero() {
   const reduce = useReducedMotion()
+  const profile = useProfile()
+  const { t } = useLang()
 
   // Parent cascades its children in one after another; each child fades/rises.
   const container: Variants = {
@@ -35,7 +38,7 @@ export default function Hero() {
               )}
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
             </span>
-            Open to opportunities · {profile.relocation}
+            {t.hero.open} · {profile.relocation}
           </motion.span>
 
           <motion.h1
@@ -57,13 +60,13 @@ export default function Hero() {
 
           <motion.div variants={item} className="mt-8 flex flex-wrap gap-3">
             <Button href="#projects">
-              View Projects <ArrowRight className="h-4 w-4" />
+              {t.hero.viewProjects} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
             </Button>
             <Button href={asset(profile.cv)} variant="secondary" download>
-              <Download className="h-4 w-4" /> Download CV
+              <Download className="h-4 w-4" /> {t.hero.downloadCv}
             </Button>
             <Button href="#contact" variant="secondary">
-              <Mail className="h-4 w-4" /> Contact
+              <Mail className="h-4 w-4" /> {t.hero.contact}
             </Button>
             <Button
               href={`https://wa.me/${profile.whatsapp.replace(/\D/g, '')}`}
@@ -72,7 +75,7 @@ export default function Hero() {
               variant="secondary"
               className="hover:border-emerald-500 hover:text-emerald-700 dark:hover:border-emerald-500/60 dark:hover:text-emerald-300"
             >
-              <MessageCircle className="h-4 w-4 text-emerald-600 dark:text-emerald-400" /> WhatsApp
+              <MessageCircle className="h-4 w-4 text-emerald-600 dark:text-emerald-400" /> {t.hero.whatsapp}
             </Button>
           </motion.div>
 
@@ -103,7 +106,7 @@ export default function Hero() {
             />
             <img
               src={asset(profile.photo)}
-              alt={`Portrait of ${profile.name}`}
+              alt={t.hero.portraitAlt(profile.name)}
               width={320}
               height={384}
               loading="eager"

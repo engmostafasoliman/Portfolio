@@ -27,24 +27,26 @@ import { Reveal } from './Reveal'
 import { PhoneFrame } from './PhoneFrame'
 import { ProjectLinks } from './ProjectLinks'
 import { Badge } from './ui/Badge'
-import { projects, type Project } from '@/data/projects'
+import { type Project } from '@/data/projects'
 import { profile } from '@/data/profile'
+import { useProjects } from '@/i18n/content'
+import { useLang } from '@/i18n/lang'
 import { cn, resolveImage } from '@/lib/utils'
 
 // App icon look per project id (glyph + tile colours). Full class strings so
 // Tailwind keeps them.
-const ICONS: Record<string, { icon: LucideIcon; tile: string; glyph: string; label: string }> = {
-  'easy-touch-ev': { icon: Zap, tile: 'bg-gradient-to-br from-emerald-400 to-teal-600', glyph: 'text-white', label: 'EV Charger' },
-  tohfiti: { icon: BookOpen, tile: 'bg-gradient-to-br from-emerald-700 to-emerald-950', glyph: 'text-amber-300', label: 'Tuhfa Kids' },
-  gitmind: { icon: Github, tile: 'bg-gradient-to-br from-neutral-700 to-black', glyph: 'text-sky-300', label: 'GitMind' },
-  whiteboard: { icon: PenTool, tile: 'bg-gradient-to-br from-white to-neutral-200', glyph: 'text-neutral-900', label: 'WhiteBoard' },
-  'innvii-rent': { icon: Car, tile: 'bg-gradient-to-br from-yellow-300 to-amber-500', glyph: 'text-neutral-900', label: 'Innvii' },
-  'ai-fitness-nutrition': { icon: Dumbbell, tile: 'bg-gradient-to-br from-fuchsia-500 to-violet-700', glyph: 'text-white', label: 'Fitness AI' },
-  'smart-greenhouse': { icon: Sprout, tile: 'bg-gradient-to-br from-lime-400 to-green-700', glyph: 'text-white', label: 'Greenhouse' },
-  'quarak-qr': { icon: QrCode, tile: 'bg-gradient-to-br from-neutral-800 to-neutral-950', glyph: 'text-white', label: 'Quarak QR' },
+const ICONS: Record<string, { icon: LucideIcon; tile: string; glyph: string; label: string; labelAr: string }> = {
+  'easy-touch-ev': { icon: Zap, tile: 'bg-gradient-to-br from-emerald-400 to-teal-600', glyph: 'text-white', label: 'EV Charger', labelAr: 'شحن EV' },
+  tohfiti: { icon: BookOpen, tile: 'bg-gradient-to-br from-emerald-700 to-emerald-950', glyph: 'text-amber-300', label: 'Tuhfa Kids', labelAr: 'تحفة الأطفال' },
+  gitmind: { icon: Github, tile: 'bg-gradient-to-br from-neutral-700 to-black', glyph: 'text-sky-300', label: 'GitMind', labelAr: 'GitMind' },
+  whiteboard: { icon: PenTool, tile: 'bg-gradient-to-br from-white to-neutral-200', glyph: 'text-neutral-900', label: 'WhiteBoard', labelAr: 'السبّورة' },
+  'innvii-rent': { icon: Car, tile: 'bg-gradient-to-br from-yellow-300 to-amber-500', glyph: 'text-neutral-900', label: 'Innvii', labelAr: 'Innvii' },
+  'ai-fitness-nutrition': { icon: Dumbbell, tile: 'bg-gradient-to-br from-fuchsia-500 to-violet-700', glyph: 'text-white', label: 'Fitness AI', labelAr: 'اللياقة' },
+  'smart-greenhouse': { icon: Sprout, tile: 'bg-gradient-to-br from-lime-400 to-green-700', glyph: 'text-white', label: 'Greenhouse', labelAr: 'البيت المحمي' },
+  'quarak-qr': { icon: QrCode, tile: 'bg-gradient-to-br from-neutral-800 to-neutral-950', glyph: 'text-white', label: 'Quarak QR', labelAr: 'Quarak QR' },
 }
-const FALLBACK = { icon: Sparkles, tile: 'bg-gradient-to-br from-copper-500 to-sand-600', glyph: 'text-white', label: '' }
-const iconFor = (p: Project) => ICONS[p.id] ?? { ...FALLBACK, label: p.title }
+const FALLBACK = { icon: Sparkles, tile: 'bg-gradient-to-br from-copper-500 to-sand-600', glyph: 'text-white', label: '', labelAr: '' }
+const iconFor = (p: Project) => ICONS[p.id] ?? { ...FALLBACK, label: p.title, labelAr: p.title }
 
 const COLS = 4
 
@@ -65,6 +67,8 @@ function AppIcon({ project, size = 'md' }: { project: Project; size?: 'md' | 'lg
 
 export default function Projects() {
   const reduce = useReducedMotion()
+  const projects = useProjects()
+  const { t, lang, dir } = useLang()
   const [selected, setSelected] = useState(0)
   const [open, setOpen] = useState(false)
   const project = projects[selected]
@@ -83,30 +87,30 @@ export default function Projects() {
     setOpen(true)
   }
 
-  // The app window grows out of its icon's spot on the grid.
-  const col = selected % COLS
+  // The app window grows out of its icon's spot on the grid (mirrored in RTL).
+  const col = dir === 'rtl' ? COLS - 1 - (selected % COLS) : selected % COLS
   const row = Math.floor(selected / COLS)
   const origin = `${((col + 0.5) / COLS) * 100}% ${30 + row * 12}%`
 
   const dock = [
-    { label: 'WhatsApp', href: `https://wa.me/${profile.whatsapp.replace(/\D/g, '')}`, icon: MessageCircle, tile: 'bg-gradient-to-br from-emerald-400 to-green-600' },
-    { label: 'Email', href: `mailto:${profile.email}`, icon: Mail, tile: 'bg-gradient-to-br from-sky-400 to-blue-600' },
-    { label: 'GitHub', href: profile.links.github, icon: Github, tile: 'bg-gradient-to-br from-neutral-700 to-black' },
-    { label: 'LinkedIn', href: profile.links.linkedin, icon: Linkedin, tile: 'bg-gradient-to-br from-sky-600 to-blue-800' },
+    { label: t.projects.dock.whatsapp, href: `https://wa.me/${profile.whatsapp.replace(/\D/g, '')}`, icon: MessageCircle, tile: 'bg-gradient-to-br from-emerald-400 to-green-600' },
+    { label: t.projects.dock.email, href: `mailto:${profile.email}`, icon: Mail, tile: 'bg-gradient-to-br from-sky-400 to-blue-600' },
+    { label: t.projects.dock.github, href: profile.links.github, icon: Github, tile: 'bg-gradient-to-br from-neutral-700 to-black' },
+    { label: t.projects.dock.linkedin, href: profile.links.linkedin, icon: Linkedin, tile: 'bg-gradient-to-br from-sky-600 to-blue-800' },
   ]
 
   return (
     <Section
       id="projects"
-      eyebrow="Projects"
-      title="Mobile apps I've shipped"
-      subtitle="Tap an app to open it. Each one is a production Flutter app built with Clean Architecture, real-time integrations, and tested business logic."
+      eyebrow={t.projects.eyebrow}
+      title={t.projects.title}
+      subtitle={t.projects.subtitle}
     >
       <Reveal className="grid items-start gap-10 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:gap-14">
         {/* ── Phone ── */}
         <PhoneFrame
           onHome={() => setOpen(false)}
-          homeLabel="Close app and go to home screen"
+          homeLabel={t.projects.closeApp}
           className="lg:sticky lg:top-24"
           screenClassName="bg-neutral-900"
         >
@@ -120,28 +124,28 @@ export default function Projects() {
           <div className="relative z-10 flex h-full flex-col px-4 pb-4 pt-12">
             {/* Widget */}
             <div className="mb-5 rounded-[22px] bg-white/10 p-3.5 text-white ring-1 ring-white/10 backdrop-blur-md">
-              <p className="text-[10px] font-semibold uppercase tracking-widest text-white/60">Abu Dhabi · Flutter</p>
+              <p className="text-[10px] font-semibold uppercase tracking-widest text-white/60">{t.projects.widgetKicker}</p>
               <p className="mt-1 text-[15px] font-semibold leading-snug">
-                {projects.length} apps on this phone
+                {t.projects.widgetTitle(projects.length)}
               </p>
-              <p className="text-[11px] text-white/70">Tap one to open it</p>
+              <p className="text-[11px] text-white/70">{t.projects.widgetHint}</p>
             </div>
 
             {/* App grid */}
-            <ul className="grid grid-cols-4 gap-x-2 gap-y-4" aria-label="Apps">
+            <ul className="grid grid-cols-4 gap-x-2 gap-y-4" aria-label={t.projects.apps}>
               {projects.map((p, i) => (
                 <li key={p.id} className="flex flex-col items-center">
                   <button
                     type="button"
                     onClick={() => launch(i)}
                     aria-pressed={selected === i && open}
-                    aria-label={`Open ${p.title}`}
+                    aria-label={t.projects.open(p.title)}
                     className="group flex flex-col items-center gap-1 rounded-xl p-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper-400"
                   >
                     <span className="transition-transform duration-150 group-hover:scale-105 group-active:scale-95">
                       <AppIcon project={p} />
                     </span>
-                    <span className="max-w-[64px] truncate text-[10px] font-medium text-white/90">{iconFor(p).label}</span>
+                    <span className="max-w-[64px] truncate text-[10px] font-medium text-white/90">{lang === 'ar' ? iconFor(p).labelAr : iconFor(p).label}</span>
                   </button>
                 </li>
               ))}
@@ -149,7 +153,7 @@ export default function Projects() {
 
             {/* Dock with real contact shortcuts */}
             <div className="mt-auto rounded-[26px] bg-white/10 p-2.5 ring-1 ring-white/10 backdrop-blur-md">
-              <ul className="grid grid-cols-4 gap-2" aria-label="Contact shortcuts">
+              <ul className="grid grid-cols-4 gap-2" aria-label={t.projects.shortcuts}>
                 {dock.map(({ label, href, icon: Icon, tile }) => (
                   <li key={label} className="flex justify-center">
                     <a
@@ -180,17 +184,17 @@ export default function Projects() {
                 exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.15, borderRadius: 40 }}
                 transition={{ duration: reduce ? 0.15 : 0.38, ease: [0.22, 1, 0.36, 1] }}
                 role="dialog"
-                aria-label={`${project.title} app`}
+                aria-label={t.projects.appDialog(project.title)}
               >
                 {/* App bar */}
                 <div className="flex items-center gap-2 px-4 pb-3 pt-12">
                   <button
                     type="button"
                     onClick={() => setOpen(false)}
-                    className="-ml-1 inline-flex items-center rounded-lg p-1 text-white/80 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper-400"
-                    aria-label="Back to home screen"
+                    className="-ms-1 inline-flex items-center rounded-lg p-1 text-white/80 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper-400"
+                    aria-label={t.projects.back}
                   >
-                    <ChevronLeft className="h-5 w-5" />
+                    <ChevronLeft className="h-5 w-5 rtl:rotate-180" />
                   </button>
                   <span className="truncate text-sm font-semibold">{project.title}</span>
                 </div>
@@ -209,7 +213,7 @@ export default function Projects() {
                   {image && (
                     <img
                       src={image}
-                      alt={`${project.title} preview`}
+                      alt={t.projects.preview(project.title)}
                       className="w-full rounded-2xl object-cover shadow-lg ring-1 ring-white/10"
                       loading="lazy"
                     />
@@ -227,7 +231,7 @@ export default function Projects() {
               <AppIcon project={project} />
               <div className="min-w-0">
                 <p className="text-xs font-semibold uppercase tracking-widest text-copper-600 dark:text-copper-400">
-                  App {selected + 1} of {projects.length}
+                  {t.projects.counter(selected + 1, projects.length)}
                 </p>
                 <h3 className="truncate text-2xl font-bold tracking-tight text-neutral-900 dark:text-white">{project.title}</h3>
               </div>
@@ -244,7 +248,7 @@ export default function Projects() {
           </div>
 
           {/* Quick switcher, also the keyboard/screen-reader-friendly path */}
-          <ul className="mt-5 flex flex-wrap gap-2" aria-label="Switch app">
+          <ul className="mt-5 flex flex-wrap gap-2" aria-label={t.projects.switchApp}>
             {projects.map((p, i) => (
               <li key={p.id}>
                 <button

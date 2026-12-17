@@ -43,7 +43,7 @@ export type SimState = {
   /** Ticks left until the app reconnects (when offline). */
   reconnectIn: number
   reconciled: boolean
-  receipt: { kwh: number; aed: number; minutes: number; reason: string } | null
+  receipt: { kwh: number; aed: number; minutes: number; reason: 'Target' | 'Remote' } | null
   log: LogEntry[]
   seq: number
   msgId: number
@@ -177,12 +177,11 @@ export function simReducer(state: SimState, action: SimAction): SimState {
         reason: 'Remote',
       })
       // App always ends on the server's final numbers.
-      const why = action.reason === 'Target' ? `${describeTarget(s.target)} reached` : 'Stopped by driver'
       return {
         ...s,
         appOnline: true,
         appEnergyKwh: s.energyKwh,
-        receipt: { kwh: s.energyKwh, aed: costAed(s.energyKwh), minutes: Math.round(s.simSeconds / 60), reason: why },
+        receipt: { kwh: s.energyKwh, aed: costAed(s.energyKwh), minutes: Math.round(s.simSeconds / 60), reason: action.reason },
       }
     }
 

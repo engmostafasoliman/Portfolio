@@ -12,6 +12,17 @@
     @apply bg-white text-neutral-700 antialiased dark:bg-neutral-950 dark:text-neutral-300;
   }
 
+  /* Arabic: a proper Arabic face, and no letter-spacing (it breaks joined script) */
+  html[lang='ar'] body {
+    font-family: 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  }
+  html[lang='ar'] * {
+    letter-spacing: 0 !important;
+  }
+  html[lang='ar'] .font-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
   /* Offset anchor jumps so the sticky header doesn't cover section titles */
   section[id] {
     scroll-margin-top: 5rem;

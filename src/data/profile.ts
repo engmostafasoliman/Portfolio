@@ -18,6 +18,8 @@ export type Profile = {
     linkedin: string
     github: string
   }
+  /** Arabic versions of the text fields (used when the site is in Arabic). */
+  ar: Pick<Profile, 'name' | 'role' | 'tagline' | 'location' | 'relocation' | 'about'>
 }
 
 export const profile: Profile = {
@@ -36,5 +38,15 @@ export const profile: Profile = {
   links: {
     linkedin: 'https://www.linkedin.com/in/mostafa-elsayed-690148195/',
     github: 'https://github.com/engmostafasoliman',
+  },
+  ar: {
+    name: 'مصطفى السيد',
+    role: 'مهندس تطبيقات موبايل — Flutter و Dart',
+    tagline:
+      'مطوّر Flutter بخبرة تزيد عن 3 سنوات في بناء الأنظمة اللحظية — طوّرت تطبيق السائقين المبني على بروتوكول OCPP لشبكة شحن سيارات كهربائية تنطلق في أبوظبي، وهو واحد من خمسة تطبيقات منشورة على App Store و Play Store.',
+    location: 'أبوظبي، الإمارات',
+    relocation: 'مستعد للانتقال',
+    about:
+      'أنا مطوّر Flutter مقيم في أبوظبي، بخبرة تزيد عن 3 سنوات في بناء تطبيقات إنتاجية ونشرها. أعمل بمعمارية Clean Architecture مع Bloc/Cubit، وأبني الميزات اللحظية عبر WebSocket وبروتوكول OCPP، وأغطّي المسارات الحرجة باختبارات bloc_test و Mockito. أستخدم Claude Code و Cursor في عملي اليومي، وأتعلّم حاليًا Node.js للتوجّه نحو تطوير الموبايل الشامل (Full-stack).',
   },
 }

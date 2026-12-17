@@ -6,6 +6,7 @@
 import { useEffect, useRef } from 'react'
 import { X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { useLang } from '@/i18n/lang'
 
 export type NavLink = { id: string; label: string }
 
@@ -18,6 +19,9 @@ type MobileMenuProps = {
 export function MobileMenu({ open, onClose, links }: MobileMenuProps) {
   const panelRef = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
+  const { t, dir } = useLang()
+  // Slides in from the trailing edge: right in English, left in Arabic.
+  const offscreen = dir === 'rtl' ? '-100%' : '100%'
 
   useEffect(() => {
     if (!open) return
@@ -61,18 +65,18 @@ export function MobileMenu({ open, onClose, links }: MobileMenuProps) {
             id="mobile-menu"
             role="dialog"
             aria-modal="true"
-            aria-label="Navigation menu"
-            initial={{ x: reduce ? 0 : '100%' }}
+            aria-label={t.nav.menu}
+            initial={{ x: reduce ? 0 : offscreen }}
             animate={{ x: 0 }}
-            exit={{ x: reduce ? 0 : '100%' }}
+            exit={{ x: reduce ? 0 : offscreen }}
             transition={{ type: 'tween', duration: 0.25, ease: 'easeOut' }}
-            className="absolute right-0 top-0 flex h-full w-72 max-w-[80%] flex-col gap-1 border-l border-neutral-200 bg-white p-6 shadow-xl dark:border-neutral-800 dark:bg-neutral-950"
+            className="absolute end-0 top-0 flex h-full w-72 max-w-[80%] flex-col gap-1 border-s border-neutral-200 bg-white p-6 shadow-xl dark:border-neutral-800 dark:bg-neutral-950"
           >
             <div className="mb-4 flex justify-end">
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close menu"
+                aria-label={t.nav.closeMenu}
                 className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white"
               >
                 <X className="h-5 w-5" />

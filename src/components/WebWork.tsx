@@ -6,17 +6,15 @@ import { Section } from './Section'
 import { Reveal } from './Reveal'
 import { Card } from './ui/Card'
 import { Badge } from './ui/Badge'
-import { webWork } from '@/data/webWork'
+import { useWebWork } from '@/i18n/content'
+import { useLang } from '@/i18n/lang'
 import { resolveImage } from '@/lib/utils'
 
 export default function WebWork() {
+  const webWork = useWebWork()
+  const { t } = useLang()
   return (
-    <Section
-      id="web"
-      eyebrow="Web Work"
-      title="Production websites"
-      subtitle="Seven production sites for Al Manarah Holding Group, built with Next.js 15 — SEO and Google Search Console setup, deployed via cPanel."
-    >
+    <Section id="web" eyebrow={t.web.eyebrow} title={t.web.title} subtitle={t.web.subtitle}>
       <div className="grid gap-6 sm:grid-cols-2">
         {webWork.map((site, i) => {
           const image = resolveImage(site.image)
@@ -27,7 +25,7 @@ export default function WebWork() {
                   <div className="aspect-[16/9] overflow-hidden bg-neutral-100 dark:bg-neutral-800">
                     <img
                       src={image}
-                      alt={`${site.name} website`}
+                      alt={t.web.alt(site.name)}
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
                     />
@@ -44,8 +42,8 @@ export default function WebWork() {
                     rel="noreferrer"
                     className="inline-flex items-center gap-1.5 text-lg font-semibold text-neutral-900 hover:text-copper-600 dark:text-white dark:hover:text-copper-400"
                   >
-                    {site.name}
-                    <ArrowUpRight className="h-4 w-4 opacity-60" />
+                    <span dir="ltr">{site.name}</span>
+                    <ArrowUpRight className="h-4 w-4 opacity-60 rtl:-scale-x-100" />
                   </a>
                   <p className="mt-2 flex-1 text-sm text-neutral-600 dark:text-neutral-400">
                     {site.description ?? ' '}

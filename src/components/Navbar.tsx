@@ -9,28 +9,24 @@
 import { useEffect, useState } from 'react'
 import { MapPin, Menu, MessageCircle, Send } from 'lucide-react'
 import { asset, cn } from '@/lib/utils'
-import { profile } from '@/data/profile'
+import { useProfile } from '@/i18n/content'
+import { useLang } from '@/i18n/lang'
+import { LangToggle } from './LangToggle'
 import { ThemeToggle } from './ThemeToggle'
 import { MobileMenu, type NavLink } from './MobileMenu'
 
-const links: NavLink[] = [
-  { id: 'about', label: 'About' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'demo', label: 'Demo' },
-  { id: 'web', label: 'Web' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'contact', label: 'Contact' },
-]
+const LINK_IDS = ['about', 'projects', 'demo', 'web', 'experience', 'skills', 'contact'] as const
 
 const ctaClass =
   'inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-br from-copper-600 to-sand-600 font-semibold text-white shadow-sm shadow-copper-500/25 transition hover:from-copper-700 hover:to-sand-700 hover:shadow-md hover:shadow-copper-500/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sand-500'
 
-// "+971554663783" → "+971 55 466 3783" for display; wa.me needs digits only.
-const whatsappDigits = profile.whatsapp.replace(/\D/g, '')
-const whatsappDisplay = profile.whatsapp.replace(/^\+971(\d{2})(\d{3})(\d{4})$/, '+971 $1 $2 $3')
-
 export default function Navbar() {
+  const profile = useProfile()
+  const { t } = useLang()
+  const links: NavLink[] = LINK_IDS.map((id) => ({ id, label: t.nav[id] }))
+  // "+971554663783" → "+971 55 466 3783" for display; wa.me needs digits only.
+  const whatsappDigits = profile.whatsapp.replace(/\D/g, '')
+  const whatsappDisplay = profile.whatsapp.replace(/^\+971(\d{2})(\d{3})(\d{4})$/, '+971 $1 $2 $3')
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -50,11 +46,11 @@ export default function Navbar() {
           href={`https://wa.me/${whatsappDigits}`}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Chat on WhatsApp: ${whatsappDisplay}`}
+          aria-label={t.nav.chatWhatsapp(whatsappDisplay)}
           className="inline-flex items-center gap-1.5 font-medium text-emerald-700 transition-colors hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300"
         >
           <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>WhatsApp</span>
+          <span>{t.nav.whatsapp}</span>
           <span className="font-mono tracking-tight" dir="ltr">{whatsappDisplay}</span>
         </a>
         <span className="hidden items-center gap-1.5 sm:inline-flex">
@@ -73,7 +69,7 @@ export default function Navbar() {
     >
       <nav
         className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6"
-        aria-label="Primary"
+        aria-label={t.nav.primary}
       >
         <a
           href="#main"
@@ -100,24 +96,26 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
-          <a href="#contact" className={cn(ctaClass, 'ml-2 px-4 py-1.5 text-sm')}>
-            <Send className="h-4 w-4" aria-hidden="true" />
-            Hire me
+          <a href="#contact" className={cn(ctaClass, 'ms-2 px-4 py-1.5 text-sm')}>
+            <Send className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
+            {t.nav.hire}
           </a>
-          <div className="ml-2">
+          <div className="ms-2 flex items-center gap-2">
+            <LangToggle />
             <ThemeToggle />
           </div>
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
           <a href="#contact" className={cn(ctaClass, 'h-9 px-3 text-sm')}>
-            Hire me
+            {t.nav.hire}
           </a>
+          <LangToggle />
           <ThemeToggle />
           <button
             type="button"
             onClick={() => setMenuOpen(true)}
-            aria-label="Open menu"
+            aria-label={t.nav.openMenu}
             aria-haspopup="dialog"
             aria-expanded={menuOpen}
             aria-controls={menuOpen ? 'mobile-menu' : undefined}

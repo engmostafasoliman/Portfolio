@@ -2,11 +2,13 @@
 // Sun/moon button that flips light ↔ dark via the theme context.
 import { Moon, Sun } from 'lucide-react'
 import { useTheme } from '@/lib/theme'
+import { useLang } from '@/i18n/lang'
 
 export function ThemeToggle() {
   const { theme, toggleTheme } = useTheme()
+  const { t } = useLang()
   const isDark = theme === 'dark'
-  const label = `Switch to ${isDark ? 'light' : 'dark'} mode`
+  const label = isDark ? t.nav.themeToLight : t.nav.themeToDark
 
   return (
     <button

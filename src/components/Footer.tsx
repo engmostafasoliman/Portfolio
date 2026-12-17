@@ -2,6 +2,8 @@
 // Social/email icon links (LinkedIn, GitHub, email) + copyright line.
 import { Github, Linkedin, Mail, type LucideIcon } from 'lucide-react'
 import { profile } from '@/data/profile'
+import { useProfile } from '@/i18n/content'
+import { useLang } from '@/i18n/lang'
 
 type Social = { label: string; href: string; icon: LucideIcon; external: boolean }
 
@@ -13,6 +15,8 @@ const socials: Social[] = [
 
 export default function Footer() {
   const year = new Date().getFullYear()
+  const { name } = useProfile()
+  const { t } = useLang()
 
   return (
     <footer className="border-t border-neutral-200 py-10 dark:border-neutral-800">
@@ -31,7 +35,7 @@ export default function Footer() {
           ))}
         </div>
         <p className="text-sm text-neutral-500 dark:text-neutral-400">
-          © {year} {profile.name}. Built with React, Vite &amp; Tailwind CSS.
+          © {year} {name}. {t.footer.built}
         </p>
       </div>
     </footer>

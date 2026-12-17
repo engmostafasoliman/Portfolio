@@ -11,7 +11,8 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'framer-motion'
 import { BatteryFull, Signal, Wifi } from 'lucide-react'
-import { profile } from '@/data/profile'
+import { useProfile } from '@/i18n/content'
+import { useLang } from '@/i18n/lang'
 import { asset } from '@/lib/utils'
 
 const SEEN_KEY = 'intro-seen'
@@ -42,6 +43,8 @@ function clock(): string {
 
 export function SplashScreen() {
   const reduce = useReducedMotion()
+  const profile = useProfile()
+  const { t, lang } = useLang()
   const [visible, setVisible] = useState(() => !alreadySeen())
   const [time] = useState(clock)
 
@@ -153,7 +156,7 @@ export function SplashScreen() {
                 </motion.span>
 
                 <motion.p variants={step(1.05)} className="mt-6 text-xs uppercase tracking-[0.25em] text-neutral-400">
-                  Hello, I'm
+                  {t.splash.hello}
                 </motion.p>
 
                 {/* Name types in letter by letter */}
@@ -165,7 +168,7 @@ export function SplashScreen() {
                     visible: { transition: { staggerChildren: reduce ? 0 : 0.035, delayChildren: reduce ? 0 : 1.2 } },
                   }}
                 >
-                  {profile.name.split('').map((char, i) => (
+                  {(lang === 'ar' ? [profile.name] : profile.name.split('')).map((char, i) => (
                     <motion.span
                       key={i}
                       className="inline-block"
@@ -180,7 +183,7 @@ export function SplashScreen() {
                 </motion.p>
 
                 <motion.p variants={step(1.75)} className="text-gradient mt-1 text-sm font-semibold">
-                  Flutter Mobile Engineer
+                  {t.splash.role}
                 </motion.p>
 
                 {/* Launch progress, like an app finishing its first load */}
@@ -193,7 +196,7 @@ export function SplashScreen() {
                       transition={{ duration: 0.75, delay: reduce ? 0 : 2.0, ease: 'easeInOut' }}
                     />
                   </div>
-                  <p className="mt-2 font-mono text-[10px] text-neutral-500">launching portfolio…</p>
+                  <p className="mt-2 font-mono text-[10px] text-neutral-500">{t.splash.launching}</p>
                 </motion.div>
               </motion.div>
 
@@ -209,7 +212,7 @@ export function SplashScreen() {
             animate={{ opacity: 1 }}
             transition={{ delay: reduce ? 0 : 0.8 }}
           >
-            Click, tap, or press any key to skip
+            {t.splash.skip}
           </motion.p>
         </motion.div>
       )}

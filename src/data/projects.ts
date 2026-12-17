@@ -20,6 +20,8 @@ export type Project = {
   links?: ProjectLink
   /** Local path relative to public/ (e.g. 'images/x.png') or a full URL. */
   image?: string
+  /** Arabic title (optional) and description, used when the site is in Arabic. */
+  ar?: { title?: string; description: string }
 }
 
 export const projects: Project[] = [
@@ -34,6 +36,7 @@ export const projects: Project[] = [
       playStore: 'https://play.google.com/store/apps/details?id=com.easytouch.app',
     },
     image: 'images/ev-charger-BG.png',
+    ar: { description: 'تطبيق السائقين لشبكة شحن سيارات كهربائية، منشور على App Store و Play Store. ينفّذ مسار الشحن الكامل وفق بروتوكول OCPP 1.6J عبر WebSocket، ويحتسب الجلسة حسب الطاقة المستهدفة أو المبلغ المحدّد أو رصيد المحفظة، ويستعيد حالة الجلسة عند انقطاع الاتصال. انتقالات حالات Cubit ومعالِجات OCPP مغطّاة باختبارات bloc_test و Mockito.' },
   },
   {
     id: 'tohfiti',
@@ -45,6 +48,7 @@ export const projects: Project[] = [
       playStore: 'https://play.google.com/store/apps/details?id=com.gitmind.tohfiti',
     },
     image: 'images/tohfiti.png',
+    ar: { title: 'تحفة الأطفال', description: 'تطبيق لتعلّم أحكام التجويد يعمل دون إنترنت، مبني على متن تحفة الأطفال ومنشور على Google Play: منهج من الدروس إلى الاختبارات وتتبّع التقدّم، مع تشغيل صوتي وتذكيرات يومية، وواجهة عربية كاملة من اليمين إلى اليسار. معمارية Clean Architecture (طبقات domain / data / presentation لكل ميزة) مع Cubit و get_it، ومكدّس تنقّل مخصّص يعمل بـ Cubit، وبيئة اختبار مخصّصة.' },
   },
   {
 
@@ -57,6 +61,7 @@ export const projects: Project[] = [
       github: 'https://github.com/engmostafasoliman/GitMind',
     },
     image: 'images/GitMind-Poster.png',
+    ar: { description: 'تطبيق Flutter مفتوح المصدر لاستكشاف مستودعاتك على GitHub بالذكاء الاصطناعي: سجّل الدخول بحساب GitHub، واحصل بلمسة واحدة على ملخّص من Gemini لأي مستودع (وظيفته وتقنياته ونقاط قوته وضعفه)، وتحدّث مع مساعد يفهم المستودع. مبني بمعمارية Clean Architecture و Cubit، مع تخزين محلي عبر SQLite، ومعالجة لحدود الطلبات، و80 اختبار وحدة.' },
   },
   {
     id: 'whiteboard',
@@ -66,6 +71,7 @@ export const projects: Project[] = [
     tech: ['Flutter', 'Riverpod', 'Hive', 'CustomPainter', 'AI backend integration'],
     image:
       'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6968a73708cd577f8038bda8/22512d00c_image.png',
+    ar: { title: 'السبّورة الذكية', description: 'تطبيق سبّورة بهوية الشركة لمنتج الشاشات التفاعلية: رسم حرّ بسلاسة 60 إطارًا في الثانية مع حفظ المسارات المتجهة عبر Hive، وميزة ذكاء اصطناعي تتعرّف على الرسمة وتعيد أقرب شكل نظيف أو هندسي (جانب Flutter، متكامل مع خادم ذكاء اصطناعي).' },
   },
   {
     id: 'innvii-rent',
@@ -79,6 +85,7 @@ export const projects: Project[] = [
     },
     image:
       'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6968a73708cd577f8038bda8/e867e30b1_image.png',
+    ar: { description: 'تطبيق لتأجير السيارات: تصفّح السيارات المتاحة وأسعارها واحجز، مع تخزين محلي فعّال يجعل القوائم سريعة حتى مع ضعف الاتصال.' },
   },
   {
     id: 'ai-fitness-nutrition',
@@ -91,6 +98,7 @@ export const projects: Project[] = [
     },
     image:
       'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6968a73708cd577f8038bda8/08c7a77a3_Screenshot2026-01-16at123029PM.png',
+    ar: { title: 'اللياقة والتغذية بالذكاء الاصطناعي', description: 'تطبيق Flutter يربط بيانات التمارين بتوصيات غذائية، متكامل مع خادم Node.js/MongoDB عبر مزامنة لحظية. مشروع لعميل (Esmos Tech).' },
   },
   {
     id: 'smart-greenhouse',
@@ -103,6 +111,7 @@ export const projects: Project[] = [
     },
     image:
       'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6968a73708cd577f8038bda8/4aabe7a06_WhiteGreenMobileMockupPhotoCollageBeautyPinterestPin1.png',
+    ar: { title: 'البيت المحمي الذكي', description: 'تطبيق موبايل للتحكّم الكامل بالبيت المحمي عن بُعد: ضبط ظروف الزراعة وأتمتتها لحظيًا عبر Socket.IO بزمن استجابة منخفض. مشروع تخرّج جامعي (2023).' },
   },
   {
     id: 'quarak-qr',
@@ -114,5 +123,6 @@ export const projects: Project[] = [
       playStore: 'https://play.google.com/store/apps/details?id=com.qrapp.qrapp',
     },
     image: 'images/quarak.jpg',
+    ar: { description: 'مشروع شخصي أعدت بناءه من الصفر ليحلّ محلّ نسخة قديمة على Play Store بنسخة أنظف وأحدث: مسح رموز QR وإنشاؤها بواجهة مُعاد تصميمها. بُني باستخدام Figma Make مع Claude Code.' },
   },
 ]

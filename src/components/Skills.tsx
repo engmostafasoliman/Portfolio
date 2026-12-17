@@ -3,11 +3,14 @@
 import { Section } from './Section'
 import { Reveal } from './Reveal'
 import { Badge } from './ui/Badge'
-import { skills } from '@/data/skills'
+import { useSkills } from '@/i18n/content'
+import { useLang } from '@/i18n/lang'
 
 export default function Skills() {
+  const skills = useSkills()
+  const { t } = useLang()
   return (
-    <Section id="skills" eyebrow="Skills" title="Tools & technologies">
+    <Section id="skills" eyebrow={t.skills.eyebrow} title={t.skills.title}>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {skills.map((group, i) => (
           <Reveal key={group.category} delay={Math.min(i * 0.05, 0.25)} className="h-full">
