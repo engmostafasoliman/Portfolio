@@ -15,7 +15,7 @@ const OPEN_EVENT = 'portfolio:open-summary'
 export const openSummary = () => window.dispatchEvent(new Event(OPEN_EVENT))
 
 // The stack a hiring manager scans for, in order (all appear in data/skills.ts).
-const CORE_STACK = ['Flutter', 'Dart', 'Clean Architecture', 'Bloc / Cubit', 'Riverpod', 'bloc_test', 'Mockito', 'WebSocket', 'OCPP 1.6J', 'Dio', 'Hive', 'Firebase', 'CI/CD', 'Next.js 15', 'TypeScript', 'Node.js']
+const CORE_STACK = ['Flutter', 'Dart', 'Clean Architecture', 'Bloc / Cubit', 'Riverpod', 'bloc_test', 'Mockito', 'WebSocket', 'OCPP 1.6J', 'Dio', 'Hive', 'Firebase', 'CI/CD', 'MERN', 'TypeScript', 'Node.js', 'Next.js 15']
 
 export function RecruiterSummary() {
   const reduce = useReducedMotion()
@@ -101,6 +101,9 @@ export function RecruiterSummary() {
                 </p>
               </div>
             </div>
+
+            {/* Current scope */}
+            <p className="mt-5 rounded-2xl border border-copper-200 bg-copper-50/60 px-4 py-3 text-sm font-medium text-neutral-800 dark:border-copper-500/30 dark:bg-copper-500/10 dark:text-neutral-200">{r.now}</p>
 
             {/* Numbers */}
             <dl className="mt-6 grid grid-cols-3 gap-3">

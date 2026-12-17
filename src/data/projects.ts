@@ -29,14 +29,14 @@ export const projects: Project[] = [
     id: 'easy-touch-ev',
     title: 'Easy Touch EV Charger',
     description:
-      'Driver-facing app for an EV charging network, live on the App Store and Play Store. Implements the full OCPP 1.6J charging flow over WebSocket, session billing by target energy, target spend, or wallet balance, and session-state recovery on connection drops. Unit-tested Cubit state transitions and OCPP handlers with bloc_test and Mockito.',
+      'Driver-facing Flutter app for an EV charging network, live on the App Store and Play Store (I built the mobile app; the web and backend were built separately). Implements the full OCPP 1.6J charging flow over WebSocket, session billing by target energy, target spend, or wallet balance, and session-state recovery on connection drops. Unit-tested Cubit state transitions and OCPP handlers with bloc_test and Mockito.',
     tech: ['Flutter', 'Cubit', 'Dio', 'WebSocket', 'OCPP 1.6J', 'Maps', 'Mockito', 'bloc_test'],
     links: {
       appStore: 'https://apps.apple.com/us/app/easy-touch/id6754902919',
       playStore: 'https://play.google.com/store/apps/details?id=com.easytouch.app',
     },
     image: 'images/ev-charger-BG.png',
-    ar: { description: 'تطبيق السائقين لشبكة شحن سيارات كهربائية، منشور على App Store و Play Store. ينفّذ مسار الشحن الكامل وفق بروتوكول OCPP 1.6J عبر WebSocket، ويحتسب الجلسة حسب الطاقة المستهدفة أو المبلغ المحدّد أو رصيد المحفظة، ويستعيد حالة الجلسة عند انقطاع الاتصال. انتقالات حالات Cubit ومعالِجات OCPP مغطّاة باختبارات bloc_test و Mockito.' },
+    ar: { description: 'تطبيق السائقين (Flutter) لشبكة شحن سيارات كهربائية، منشور على App Store و Play Store (طوّرت تطبيق الموبايل؛ أما الويب والخادم فبُنيا بشكل منفصل). ينفّذ مسار الشحن الكامل وفق بروتوكول OCPP 1.6J عبر WebSocket، ويحتسب الجلسة حسب الطاقة المستهدفة أو المبلغ المحدّد أو رصيد المحفظة، ويستعيد حالة الجلسة عند انقطاع الاتصال. انتقالات حالات Cubit ومعالِجات OCPP مغطّاة باختبارات bloc_test و Mockito.' },
   },
   {
     id: 'tohfiti',

@@ -48,7 +48,7 @@ const en = {
       { label: 'Role', value: 'Mobile Engineer (3+ yrs)' },
       { label: 'Based in', value: 'Abu Dhabi, UAE' },
       { label: 'Open to', value: 'relocation' },
-      { label: 'Learning', value: 'Node.js (fullstack mobile)' },
+      { label: 'Stack', value: 'Flutter + MERN' },
     ],
   },
   projects: {
@@ -204,6 +204,7 @@ const en = {
       { value: '5', label: 'apps on the stores' },
       { value: '7', label: 'websites shipped' },
     ],
+    now: "Now: owns web and mobile at Al Manarah Holding — MERN + TypeScript for the group's websites, Flutter for its apps.",
     apps: 'Live apps',
     stack: 'Core stack',
     experience: 'Experience',
@@ -265,7 +266,7 @@ const ar: Strings = {
       { label: 'الدور', value: 'مهندس موبايل (+3 سنوات)' },
       { label: 'المقرّ', value: 'أبوظبي، الإمارات' },
       { label: 'منفتح على', value: 'الانتقال' },
-      { label: 'أتعلّم حاليًا', value: 'Node.js (موبايل شامل)' },
+      { label: 'التقنيات', value: 'Flutter و MERN' },
     ],
   },
   projects: {
@@ -421,6 +422,7 @@ const ar: Strings = {
       { value: '5', label: 'تطبيقات على المتاجر' },
       { value: '7', label: 'مواقع منشورة' },
     ],
+    now: 'حاليًا: يتولّى الويب والموبايل في مجموعة المنارة القابضة — MERN و TypeScript لمواقع المجموعة، و Flutter لتطبيقاتها.',
     apps: 'تطبيقات منشورة',
     stack: 'التقنيات الأساسية',
     experience: 'الخبرات',

@@ -32,7 +32,7 @@ export const profile: Profile = {
   email: 'devmostafasoliman@gmail.com',
   whatsapp: '+971507527265',
   about:
-    "I'm a Flutter developer based in Abu Dhabi with 3+ years building and shipping production apps. I work with Clean Architecture and Bloc/Cubit, handle real-time features over WebSocket and OCPP, and cover the critical paths with bloc_test and Mockito. Claude Code and Cursor are part of my daily workflow. Right now I'm learning Node.js to move toward a fullstack mobile profile.",
+    "I'm a Flutter developer based in Abu Dhabi with 3+ years building and shipping production apps. I work with Clean Architecture and Bloc/Cubit, handle real-time features over WebSocket and OCPP, and cover the critical paths with bloc_test and Mockito. Claude Code and Cursor are part of my daily workflow. At Al Manarah Holding I now handle both sides: the MERN stack with TypeScript for the group's websites and Flutter for its apps.",
   photo: 'me-pic.jpg',
   cv: 'cv.pdf',
   links: {
@@ -47,6 +47,6 @@ export const profile: Profile = {
     location: 'أبوظبي، الإمارات',
     relocation: 'مستعد للانتقال',
     about:
-      'أنا مطوّر Flutter مقيم في أبوظبي، بخبرة تزيد عن 3 سنوات في بناء تطبيقات إنتاجية ونشرها. أعمل بمعمارية Clean Architecture مع Bloc/Cubit، وأبني الميزات اللحظية عبر WebSocket وبروتوكول OCPP، وأغطّي المسارات الحرجة باختبارات bloc_test و Mockito. أستخدم Claude Code و Cursor في عملي اليومي، وأتعلّم حاليًا Node.js للتوجّه نحو تطوير الموبايل الشامل (Full-stack).',
+      'أنا مطوّر Flutter مقيم في أبوظبي، بخبرة تزيد عن 3 سنوات في بناء تطبيقات إنتاجية ونشرها. أعمل بمعمارية Clean Architecture مع Bloc/Cubit، وأبني الميزات اللحظية عبر WebSocket وبروتوكول OCPP، وأغطّي المسارات الحرجة باختبارات bloc_test و Mockito. أستخدم Claude Code و Cursor في عملي اليومي، وأتولّى حاليًا في مجموعة المنارة القابضة الجانبين معًا: مكدّس MERN مع TypeScript لمواقع المجموعة، و Flutter لتطبيقاتها.',
   },
 }
