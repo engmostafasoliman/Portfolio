@@ -16,6 +16,7 @@ import { MobileMenu, type NavLink } from './MobileMenu'
 const links: NavLink[] = [
   { id: 'about', label: 'About' },
   { id: 'projects', label: 'Projects' },
+  { id: 'demo', label: 'Demo' },
   { id: 'web', label: 'Web' },
   { id: 'experience', label: 'Experience' },
   { id: 'skills', label: 'Skills' },
@@ -89,7 +90,7 @@ export default function Navbar() {
           <span className="hidden min-[400px]:inline">{profile.name}</span>
         </a>
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center gap-1 lg:flex">
           {links.filter((link) => link.id !== 'contact').map((link) => (
             <a
               key={link.id}
@@ -108,7 +109,7 @@ export default function Navbar() {
           </div>
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <a href="#contact" className={cn(ctaClass, 'h-9 px-3 text-sm')}>
             Hire me
           </a>

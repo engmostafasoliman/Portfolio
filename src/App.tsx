@@ -1,6 +1,6 @@
 // ── Root component ───────────────────────────────────────────────────────────
 // Composes the one-page portfolio. Section order (top → bottom):
-//   Hero → About → Projects → WebWork → Experience → Skills → Contact → Footer
+//   Hero → About → Projects → ChargingDemo → WebWork → Experience → Skills → Contact → Footer
 // Everything is wrapped in <ThemeProvider> so the light/dark toggle drives the
 // whole tree, and <CanvasBackground> sits behind it all.
 import { ThemeProvider } from '@/lib/theme'
@@ -10,6 +10,7 @@ import Navbar from '@/components/Navbar'
 import Hero from '@/components/Hero'
 import About from '@/components/About'
 import Projects from '@/components/Projects'
+import ChargingDemo from '@/components/ChargingDemo'
 import WebWork from '@/components/WebWork'
 import Experience from '@/components/Experience'
 import Skills from '@/components/Skills'
@@ -39,6 +40,7 @@ export default function App() {
         <Hero />
         <About />
         <Projects />
+        <ChargingDemo />
         <WebWork />
         <Experience />
         <Skills />

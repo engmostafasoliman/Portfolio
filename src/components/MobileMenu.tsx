@@ -26,7 +26,7 @@ export function MobileMenu({ open, onClose, links }: MobileMenuProps) {
     }
     // Close (and release the scroll lock) when the viewport grows to desktop,
     // where the menu is hidden via CSS but would otherwise stay logically open.
-    const desktop = window.matchMedia('(min-width: 768px)')
+    const desktop = window.matchMedia('(min-width: 1024px)')
     const onDesktop = () => {
       if (desktop.matches) onClose()
     }
@@ -45,7 +45,7 @@ export function MobileMenu({ open, onClose, links }: MobileMenuProps) {
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-50 md:hidden"
+          className="fixed inset-0 z-50 lg:hidden"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
