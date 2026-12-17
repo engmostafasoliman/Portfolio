@@ -26,7 +26,7 @@ export const profile: Profile = {
   name: 'Mostafa Soliman',
   role: 'Software Engineer — Flutter & AI-assisted full-stack (MERN)',
   tagline:
-    'Flutter developer with 3+ years building real-time systems — I built the OCPP-based driver app for an EV charging network launching across Abu Dhabi, one of five apps live on the App Store & Play Store.',
+    'Flutter developer with 3+ years building real-time systems — I built the OCPP-based driver app for an EV charging network launching across Abu Dhabi, one of four apps live on the App Store & Play Store.',
   location: 'Abu Dhabi, UAE',
   relocation: 'Open to relocation',
   email: 'devmostafasoliman@gmail.com',
@@ -43,7 +43,7 @@ export const profile: Profile = {
     name: 'مصطفى سليمان',
     role: 'مهندس برمجيات — Flutter وتطوير شامل (MERN) بمساعدة الذكاء الاصطناعي',
     tagline:
-      'مطوّر Flutter بخبرة تزيد عن 3 سنوات في بناء الأنظمة اللحظية — طوّرت تطبيق السائقين المبني على بروتوكول OCPP لشبكة شحن سيارات كهربائية تنطلق في أبوظبي، وهو واحد من خمسة تطبيقات منشورة على App Store و Play Store.',
+      'مطوّر Flutter بخبرة تزيد عن 3 سنوات في بناء الأنظمة اللحظية — طوّرت تطبيق السائقين المبني على بروتوكول OCPP لشبكة شحن سيارات كهربائية تنطلق في أبوظبي، وهو واحد من أربعة تطبيقات منشورة على App Store و Play Store.',
     location: 'أبوظبي، الإمارات',
     relocation: 'مستعد للانتقال',
     about:

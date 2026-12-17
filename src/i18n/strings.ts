@@ -201,7 +201,7 @@ const en = {
     availability: 'Open to opportunities',
     stats: [
       { value: '3+', label: 'years in production' },
-      { value: '5', label: 'apps on the stores' },
+      { value: '4', label: 'apps on the stores' },
       { value: '7', label: 'websites shipped' },
     ],
     now: "Now: owns web and mobile at Al Manarah Holding — Flutter apps hands-on, and the group's websites built AI-first on MERN + TypeScript.",
@@ -419,7 +419,7 @@ const ar: Strings = {
     availability: 'متاح لفرص جديدة',
     stats: [
       { value: '+3', label: 'سنوات في الإنتاج' },
-      { value: '5', label: 'تطبيقات على المتاجر' },
+      { value: '4', label: 'تطبيقات على المتاجر' },
       { value: '7', label: 'مواقع منشورة' },
     ],
     now: 'حاليًا: يتولّى الويب والموبايل في مجموعة المنارة القابضة — تطبيقات Flutter بكتابة مباشرة، ومواقع المجموعة على MERN و TypeScript بأسلوب يعتمد على الذكاء الاصطناعي.',
