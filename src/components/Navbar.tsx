@@ -24,7 +24,7 @@ export default function Navbar() {
   const profile = useProfile()
   const { t } = useLang()
   const links: NavLink[] = LINK_IDS.map((id) => ({ id, label: t.nav[id] }))
-  // "+971554663783" → "+971 55 466 3783" for display; wa.me needs digits only.
+  // "+971507527265" → "+971 50 752 7265" for display; wa.me needs digits only.
   const whatsappDigits = profile.whatsapp.replace(/\D/g, '')
   const whatsappDisplay = profile.whatsapp.replace(/^\+971(\d{2})(\d{3})(\d{4})$/, '+971 $1 $2 $3')
   const [scrolled, setScrolled] = useState(false)

@@ -5,7 +5,7 @@
 // Tech names, store names and OCPP message names stay in English on purpose.
 
 const en = {
-  meta: { title: 'Mostafa Elsayed — Mobile Engineer' },
+  meta: { title: 'Mostafa Soliman — Mobile Engineer' },
   skip: 'Skip to content',
   nav: {
     about: 'About',
@@ -170,7 +170,7 @@ const en = {
 export type Strings = typeof en
 
 const ar: Strings = {
-  meta: { title: 'مصطفى السيد — مهندس تطبيقات موبايل' },
+  meta: { title: 'مصطفى سليمان — مهندس تطبيقات موبايل' },
   skip: 'انتقل إلى المحتوى',
   nav: {
     about: 'نبذة',

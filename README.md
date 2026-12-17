@@ -1,6 +1,6 @@
-# Mostafa Elsayed — Portfolio
+# Mostafa Soliman — Portfolio
 
-Personal portfolio of **Mostafa Elsayed**, Flutter Developer based in Abu Dhabi, UAE.
+Personal portfolio of **Mostafa Soliman**, Flutter Developer based in Abu Dhabi, UAE.
 
 **Live:** https://engmostafasoliman.github.io/Portfolio/
 

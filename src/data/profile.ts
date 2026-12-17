@@ -23,14 +23,14 @@ export type Profile = {
 }
 
 export const profile: Profile = {
-  name: 'Mostafa Elsayed',
+  name: 'Mostafa Soliman',
   role: 'Mobile Engineer — Flutter & Dart',
   tagline:
     'Flutter developer with 3+ years building real-time systems — I built the OCPP-based driver app for an EV charging network launching across Abu Dhabi, one of five apps live on the App Store & Play Store.',
   location: 'Abu Dhabi, UAE',
   relocation: 'Open to relocation',
   email: 'devmostafasoliman@gmail.com',
-  whatsapp: '+971554663783',
+  whatsapp: '+971507527265',
   about:
     "I'm a Flutter developer based in Abu Dhabi with 3+ years building and shipping production apps. I work with Clean Architecture and Bloc/Cubit, handle real-time features over WebSocket and OCPP, and cover the critical paths with bloc_test and Mockito. Claude Code and Cursor are part of my daily workflow. Right now I'm learning Node.js to move toward a fullstack mobile profile.",
   photo: 'me-pic.jpg',
@@ -40,7 +40,7 @@ export const profile: Profile = {
     github: 'https://github.com/engmostafasoliman',
   },
   ar: {
-    name: 'مصطفى السيد',
+    name: 'مصطفى سليمان',
     role: 'مهندس تطبيقات موبايل — Flutter و Dart',
     tagline:
       'مطوّر Flutter بخبرة تزيد عن 3 سنوات في بناء الأنظمة اللحظية — طوّرت تطبيق السائقين المبني على بروتوكول OCPP لشبكة شحن سيارات كهربائية تنطلق في أبوظبي، وهو واحد من خمسة تطبيقات منشورة على App Store و Play Store.',
