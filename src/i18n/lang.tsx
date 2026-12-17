@@ -2,6 +2,9 @@
 // Stores the chosen language in localStorage ('lang') and mirrors it onto
 // <html lang dir>. index.html sets both before first paint (no flash of the
 // wrong direction); getInitialLang() reads that back so React stays in sync.
+// Each language also has its own URL for search engines: Arabic is ?lang=ar
+// (see the hreflang links in index.html). A ?lang= link beats the saved
+// choice, and switching language rewrites the URL + canonical to match.
 // `t` is the UI string dictionary for the active language (see strings.ts).
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { strings, type Strings } from './strings'
@@ -19,8 +22,12 @@ type LangContextValue = {
 const LangContext = createContext<LangContextValue | undefined>(undefined)
 const STORAGE_KEY = 'lang'
 
+const isLang = (v: unknown): v is Lang => v === 'en' || v === 'ar'
+
 function getInitialLang(): Lang {
-  if (typeof document !== 'undefined' && document.documentElement.lang === 'ar') return 'ar'
+  const param = new URLSearchParams(window.location.search).get('lang')
+  if (isLang(param)) return param
+  if (document.documentElement.lang === 'ar') return 'ar'
   try {
     if (window.localStorage.getItem(STORAGE_KEY) === 'ar') return 'ar'
   } catch {
@@ -38,6 +45,18 @@ export function LangProvider({ children }: { children: ReactNode }) {
     root.lang = lang
     root.dir = dir
     document.title = strings[lang].meta.title
+
+    // Keep the address bar and canonical on this language's URL (hash kept).
+    const url = new URL(window.location.href)
+    if (lang === 'ar') url.searchParams.set('lang', 'ar')
+    else url.searchParams.delete('lang')
+    if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url)
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    if (canonical) {
+      const c = new URL(canonical.href)
+      c.search = lang === 'ar' ? '?lang=ar' : ''
+      canonical.href = c.href
+    }
     try {
       window.localStorage.setItem(STORAGE_KEY, lang)
     } catch {

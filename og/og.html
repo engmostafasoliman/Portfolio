@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- Link-preview card (1200×630). Rebuild with: npm run og → public/og.jpg -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=IBM+Plex+Sans+Arabic:wght@500&display=swap" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: Inter, system-ui, sans-serif;
+    color: #f5f5f4;
+    background:
+      radial-gradient(800px 500px at 88% 20%, rgba(184,109,63,.38), transparent 65%),
+      radial-gradient(600px 400px at 0% 110%, rgba(185,133,56,.20), transparent 60%),
+      #0a0a0a;
+    position: relative;
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,.07) 1.2px, transparent 1.2px);
+    background-size: 28px 28px;
+    mask-image: linear-gradient(90deg, #000 0%, transparent 75%);
+  }
+  .wrap { position: absolute; inset: 0; padding: 64px 72px 80px; display: flex; align-items: center; gap: 48px; }
+  .text { flex: 1; min-width: 0; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 18px; border-radius: 999px;
+    background: rgba(184,109,63,.16); border: 1px solid rgba(223,171,131,.35);
+    color: #ecccb0; font-size: 20px; font-weight: 500;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #34d399; box-shadow: 0 0 12px #34d399; }
+  h1 { white-space: nowrap; font-size: 76px; font-weight: 800; letter-spacing: -2.5px; line-height: 1; margin-top: 30px; }
+  .ar { font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 30px; color: #a8a29e; margin-top: 12px; text-align: left; }
+  .role {
+    font-size: 34px; font-weight: 600; margin-top: 22px;
+    background: linear-gradient(90deg, #dfab83, #cf9f4f); -webkit-background-clip: text; color: transparent;
+  }
+  .stats { display: flex; gap: 12px; margin-top: 34px; }
+  .stat {
+    padding: 11px 18px; border-radius: 14px; font-size: 20px; white-space: nowrap; color: #d6d3d1;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.10);
+  }
+  .stat b { color: #fff; font-weight: 600; }
+  .photo {
+    width: 300px; height: 300px; border-radius: 50%; flex-shrink: 0; position: relative;
+    padding: 8px; background: linear-gradient(135deg, #d18a5c, #7d462a 60%, #cf9f4f);
+    box-shadow: 0 30px 80px rgba(184,109,63,.35);
+  }
+  .photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 6px solid #0a0a0a; }
+  .url { position: absolute; left: 72px; bottom: 36px; font-size: 20px; color: #78716c; letter-spacing: .3px; }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="wrap">
+    <div class="text">
+      <span class="pill"><span class="dot"></span>Open to roles · Abu Dhabi · relocation</span>
+      <h1>Mostafa Soliman</h1>
+      <p class="ar" dir="rtl" lang="ar">مصطفى سليمان</p>
+      <p class="role">Mobile Engineer — Flutter &amp; Dart</p>
+      <div class="stats">
+        <span class="stat"><b>5</b> apps on the stores</span>
+        <span class="stat"><b>3+</b> years in production</span>
+        <span class="stat"><b>7</b> websites</span>
+      </div>
+    </div>
+    <div class="photo"><img src="../public/images/avatar.jpg" alt="" /></div>
+  </div>
+  <p class="url">engmostafasoliman.github.io/Portfolio</p>
+</body>
+</html>
