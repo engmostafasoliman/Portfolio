@@ -1,6 +1,6 @@
 // ── SplashScreen ─────────────────────────────────────────────────────────────
 // Intro overlay styled as a phone "booting" the portfolio: the device rises in,
-// its screen lights up with a status bar, the "ME" app icon pops, the name and
+// its screen lights up with a status bar, the portrait app icon pops (with a light sweep), the name and
 // role type in, and a launch bar fills — then the phone zooms toward the viewer
 // and fades to reveal the page.
 // • Plays once per browser session (sessionStorage), so in-page reloads and
@@ -12,6 +12,7 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'framer-motion'
 import { BatteryFull, Signal, Wifi } from 'lucide-react'
 import { profile } from '@/data/profile'
+import { asset } from '@/lib/utils'
 
 const SEEN_KEY = 'intro-seen'
 const DURATION_MS = 2900
@@ -126,7 +127,7 @@ export function SplashScreen() {
                 animate="visible"
               >
                 <motion.span
-                  className="flex h-16 w-16 items-center justify-center rounded-[1.1rem] bg-gradient-to-br from-copper-500 to-sand-600 font-mono text-2xl font-bold text-white shadow-lg shadow-copper-500/40"
+                  className="relative h-20 w-20 overflow-hidden rounded-[1.4rem] bg-neutral-700 shadow-lg shadow-copper-500/30 ring-2 ring-copper-500/70"
                   variants={{
                     hidden: { opacity: 0, scale: reduce ? 1 : 0.5 },
                     visible: {
@@ -138,7 +139,17 @@ export function SplashScreen() {
                     },
                   }}
                 >
-                  ME
+                  {/* Digital illustrated portrait of Mostafa */}
+                  <img src={asset('images/avatar.jpg')} alt="" className="h-full w-full object-cover" draggable={false} />
+                  {/* One soft light sweep across the icon after it lands */}
+                  {!reduce && (
+                    <motion.span
+                      className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/35 to-transparent"
+                      initial={{ x: '0%' }}
+                      animate={{ x: '400%' }}
+                      transition={{ duration: 0.9, delay: 1.1, ease: 'easeInOut' }}
+                    />
+                  )}
                 </motion.span>
 
                 <motion.p variants={step(1.05)} className="mt-6 text-xs uppercase tracking-[0.25em] text-neutral-400">
