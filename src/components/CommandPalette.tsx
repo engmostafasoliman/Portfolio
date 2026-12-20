@@ -9,6 +9,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboa
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
   AppWindow,
+  BookOpenText,
   Code2,
   Copy,
   CornerDownLeft,
@@ -29,6 +30,8 @@ import { useLang } from '@/i18n/lang'
 import { useTheme } from '@/lib/theme'
 import { asset, cn } from '@/lib/utils'
 import { projectCode } from '@/data/code'
+import { caseStudyIds } from '@/data/caseStudyIds'
+import { caseHref } from '@/lib/caseLinks'
 import { openProject } from './Projects'
 import { OPEN_PALETTE, openSummary } from '@/lib/overlays'
 
@@ -111,6 +114,9 @@ export function CommandPalette() {
     const apps: Command[] = projects.flatMap((proj) => {
       const base = { group: 'apps' as const, keywords: `${proj.id} ${proj.tech.join(' ')}`.toLowerCase() }
       const items: Command[] = [{ ...base, id: `app-${proj.id}`, label: proj.title, icon: AppWindow, run: () => openProject(proj.id) }]
+      if (caseStudyIds.includes(proj.id)) {
+        items.push({ ...base, id: `case-${proj.id}`, label: t.caseStudy.palette(proj.title), keywords: `${base.keywords} case study architecture`, icon: BookOpenText, run: () => { window.location.href = caseHref(proj.id) } })
+      }
       if (projectCode[proj.id]) {
         items.push({ ...base, id: `code-${proj.id}`, label: `${proj.title} — ${t.code.tab}`, keywords: `${base.keywords} code dart source`, icon: Code2, run: () => openProject(proj.id, 'code') })
       }
@@ -141,7 +147,7 @@ export function CommandPalette() {
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase()
-    if (!q) return commands.filter((c) => c.group !== 'apps' || !c.id.startsWith('code-'))
+    if (!q) return commands.filter((c) => c.group !== 'apps' || !/^(code|case)-/.test(c.id))
     return commands
       .map((c) => {
         const label = c.label.toLowerCase()

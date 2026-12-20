@@ -1,29 +1,41 @@
 # Mostafa Soliman — Portfolio
 
-Personal portfolio of **Mostafa Soliman**, Flutter Developer based in Abu Dhabi, UAE.
+Personal portfolio of **Mostafa Soliman**, Software Engineer (Flutter & AI-assisted full-stack MERN), based in Abu Dhabi, UAE.
 
-**Live:** https://engmostafasoliman.github.io/Portfolio/
+**Live:** https://engmostafasoliman.github.io/Portfolio/ · Arabic: [`?lang=ar`](https://engmostafasoliman.github.io/Portfolio/?lang=ar)
 
 ## Stack
 
 - **Vite + React 18 + TypeScript** (strict mode)
-- **Tailwind CSS** (class-based light/dark mode)
-- **Framer Motion** for subtle, reduced-motion-aware animations
-- Deployed to **GitHub Pages** via GitHub Actions (`.github/workflows/deploy.yml`)
+- **Tailwind CSS** (class-based light/dark mode, logical properties for RTL)
+- **Framer Motion** for reduced-motion-aware animations
+- English / Arabic (RTL) with a `?lang=ar` URL per language
+- Deployed to **GitHub Pages** via GitHub Actions (`.github/workflows/deploy.yml`, lint → build → deploy)
 
 ## Editing content
 
-All content lives in typed data files — edit these, no component changes needed:
+Content lives in typed data files; components read from these:
 
 | File | Contents |
 | --- | --- |
-| `src/data/profile.ts` | Name, role, tagline, about, email, links, CV path |
-| `src/data/projects.ts` | Flutter projects (`Project[]`) |
-| `src/data/webWork.ts` | Websites (`WebProject[]`) |
-| `src/data/skills.ts` | Skill groups (`SkillGroup[]`) |
-| `src/data/experience.ts` | Work history (`Experience[]`) |
+| `src/data/profile.ts` | Name, role, tagline, about, email, WhatsApp, links, CV path |
+| `src/data/projects.ts` | Mobile apps (`Project[]`), with Arabic text in `ar` |
+| `src/data/caseStudies.ts` | Long-form case studies, shown at `?case=<project id>` (also add the id to `caseStudyIds.ts`) |
+| `src/data/code.ts` | Real source excerpts for the "Code" tab in Projects |
+| `src/data/webWork.ts` | Websites, with full-page screenshots in `public/images/web/` |
+| `src/data/experience.ts` | Work history (shown as a version history), with release tags |
+| `src/data/skills.ts` | Skill groups (the "Cards" view) |
+| `src/data/pubspec.ts` | The `pubspec.yaml` skills view; the career start date drives the auto-updating experience numbers |
+| `src/i18n/strings.ts` | All interface text, English and Arabic |
 
-Put your CV at `public/cv.pdf` and project images in `public/images/`.
+Images go in `public/images/` (WebP, sized to how they're displayed).
+
+## Generated files
+
+```bash
+npm run cv   # cv/cv.html → public/cv.pdf (headless Chrome)
+npm run og   # og/og.html → public/og.jpg, the 1200×630 link-preview card
+```
 
 ## Develop
 
@@ -38,6 +50,5 @@ npm run preview    # preview the production build
 
 ## Deploy
 
-Pushing to `main` triggers the GitHub Actions workflow, which runs `npm run build`
-and publishes `dist/` to GitHub Pages. The base path is `/Portfolio/` (set in
-`vite.config.ts`) — update it if the repository is renamed.
+Pushing to `main` runs the workflow: lint, `npm run build`, then publish `dist/` to GitHub Pages.
+The base path is `/Portfolio/` (set in `vite.config.ts`); update it if the repository is renamed.

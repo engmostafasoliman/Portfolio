@@ -19,4 +19,20 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://engmostafasoliman.github.io/Portfolio/?lang=ar" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://engmostafasoliman.github.io/Portfolio/" />
   </url>
+  <url>
+    <loc>https://engmostafasoliman.github.io/Portfolio/?case=easy-touch-ev</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://engmostafasoliman.github.io/Portfolio/?case=easy-touch-ev" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://engmostafasoliman.github.io/Portfolio/?case=easy-touch-ev&amp;lang=ar" />
+  </url>
+  <url>
+    <loc>https://engmostafasoliman.github.io/Portfolio/?case=tohfiti</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://engmostafasoliman.github.io/Portfolio/?case=tohfiti" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://engmostafasoliman.github.io/Portfolio/?case=tohfiti&amp;lang=ar" />
+  </url>
 </urlset>

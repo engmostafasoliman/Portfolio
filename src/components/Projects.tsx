@@ -6,12 +6,15 @@
 // indicator (or Escape) returns to the home screen.
 // Apps with excerpts in data/code.ts get a "Code" tab in the details panel
 // ("View as Dart"). Other parts of the page (the ⌘K palette) can open an app
-// by dispatching `openProject(id)`.
+// by dispatching `openProject(id)`. Apps with a write-up in data/caseStudies.ts
+// get a "Read the case study" link; a `#code-<id>` hash opens that app's code.
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
   BookOpen,
   Car,
+  ArrowRight,
+  BookOpenText,
   ChevronLeft,
   Code2,
   Dumbbell,
@@ -32,6 +35,8 @@ import { PhoneFrame } from './PhoneFrame'
 import { ProjectLinks } from './ProjectLinks'
 import { CodeView } from './CodeView'
 import { projectCode } from '@/data/code'
+import { caseStudyIds } from '@/data/caseStudyIds'
+import { caseHref } from '@/lib/caseLinks'
 import { Badge } from './ui/Badge'
 import { type Project } from '@/data/projects'
 import { profile } from '@/data/profile'
@@ -63,7 +68,7 @@ export function openProject(id: string, view: 'overview' | 'code' = 'overview') 
   document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
 }
 
-function AppIcon({ project, size = 'md' }: { project: Project; size?: 'md' | 'lg' }) {
+export function AppIcon({ project, size = 'md' }: { project: Project; size?: 'md' | 'lg' }) {
   const { icon: Icon, tile, glyph } = iconFor(project)
   return (
     <span
@@ -114,6 +119,12 @@ export default function Projects() {
     window.addEventListener(OPEN_EVENT, onOpen)
     return () => window.removeEventListener(OPEN_EVENT, onOpen)
   }, [projects])
+
+  // `#code-<id>` (linked from a case study) opens that app on its Code tab.
+  useEffect(() => {
+    const m = window.location.hash.match(/^#code-(.+)$/)
+    if (m) openProject(m[1], 'code')
+  }, [])
 
   // The app window grows out of its icon's spot on the grid (mirrored in RTL).
   const col = dir === 'rtl' ? COLS - 1 - (selected % COLS) : selected % COLS
@@ -304,8 +315,18 @@ export default function Projects() {
                 </div>
               </>
             )}
-            <div className="mt-6 border-t border-neutral-200 pt-5 dark:border-neutral-800">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-neutral-200 pt-5 dark:border-neutral-800">
               <ProjectLinks project={project} />
+              {caseStudyIds.includes(project.id) && (
+                <a
+                  href={caseHref(project.id)}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-copper-600 px-3.5 py-1.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-copper-700"
+                >
+                  <BookOpenText className="h-4 w-4" aria-hidden="true" />
+                  {t.caseStudy.read}
+                  <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+                </a>
+              )}
             </div>
           </div>
 
