@@ -6,8 +6,11 @@
 //   • efficient      – particle count scales to viewport (capped at 70), device
 //                      pixel ratio capped at 2, and rendering pauses while the
 //                      browser tab is hidden
+//   • waits for intro  – while the splash covers the page (html[data-splash]) it
+//                      draws one still frame and starts animating on SPLASH_DONE
 import { useEffect, useRef } from 'react'
 import { useTheme } from '@/lib/theme'
+import { SPLASH_DONE } from './SplashScreen'
 
 type Particle = { x: number; y: number; vx: number; vy: number; r: number }
 
@@ -49,6 +52,7 @@ export function CanvasBackground() {
     let height = 0
     let particles: Particle[] = []
     let raf = 0
+    let running = false
 
     function init() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -117,27 +121,33 @@ export function CanvasBackground() {
       draw()
     }
 
+    function start() {
+      if (reduce || running) return
+      running = true
+      raf = requestAnimationFrame(step)
+    }
+
     function onVisibility() {
       if (document.hidden) {
         cancelAnimationFrame(raf)
-      } else if (!reduce) {
-        raf = requestAnimationFrame(step)
+        running = false
+      } else if (!document.documentElement.dataset.splash) {
+        start()
       }
     }
 
     redrawRef.current = draw
     init()
-    if (reduce) {
-      draw()
-    } else {
-      raf = requestAnimationFrame(step)
-    }
+    draw()
+    if (document.documentElement.dataset.splash) window.addEventListener(SPLASH_DONE, start, { once: true })
+    else start()
 
     window.addEventListener('resize', onResize)
     document.addEventListener('visibilitychange', onVisibility)
     return () => {
       cancelAnimationFrame(raf)
       redrawRef.current = null
+      window.removeEventListener(SPLASH_DONE, start)
       window.removeEventListener('resize', onResize)
       document.removeEventListener('visibilitychange', onVisibility)
     }

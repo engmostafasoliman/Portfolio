@@ -33,7 +33,7 @@ export const profile: Profile = {
   whatsapp: '+971507527265',
   about:
     "I'm a Flutter developer based in Abu Dhabi with nearly 4 years building and shipping production apps. I work with Clean Architecture and Bloc/Cubit, handle real-time features over WebSocket and OCPP, and cover the critical paths with bloc_test and Mockito. Claude Code and Cursor are part of my daily workflow. At Al Manarah Holding I now own both sides: Flutter apps written hands-on, and the group's websites built on the MERN stack with TypeScript through AI-assisted development — I own the requirements, architecture, code review, testing and deployment.",
-  photo: 'me-pic.jpg',
+  photo: 'me-pic.webp',
   cv: 'cv.pdf',
   links: {
     linkedin: 'https://www.linkedin.com/in/mostafa-elsayed-690148195/',

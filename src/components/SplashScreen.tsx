@@ -16,6 +16,8 @@ import { useLang } from '@/i18n/lang'
 import { asset } from '@/lib/utils'
 
 const SEEN_KEY = 'intro-seen'
+/** Fired on window once the intro has faded out (CanvasBackground waits for it). */
+export const SPLASH_DONE = 'portfolio:splash-done'
 const DURATION_MS = 2900
 const REDUCED_DURATION_MS = 700
 
@@ -45,7 +47,13 @@ export function SplashScreen() {
   const reduce = useReducedMotion()
   const profile = useProfile()
   const { t, lang } = useLang()
-  const [visible, setVisible] = useState(() => !alreadySeen())
+  // While the intro covers the page, <html data-splash="on"> tells the
+  // background canvas not to animate underneath it (that doubled the paint work).
+  const [visible, setVisible] = useState(() => {
+    const show = !alreadySeen()
+    if (show) document.documentElement.dataset.splash = 'on'
+    return show
+  })
   const [time] = useState(clock)
 
   // Auto-dismiss after the sequence; any click/tap/key skips immediately.
@@ -80,7 +88,12 @@ export function SplashScreen() {
   })
 
   return (
-    <AnimatePresence>
+    <AnimatePresence
+      onExitComplete={() => {
+        delete document.documentElement.dataset.splash
+        window.dispatchEvent(new Event(SPLASH_DONE))
+      }}
+    >
       {visible && (
         <motion.div
           aria-hidden="true"
@@ -143,7 +156,7 @@ export function SplashScreen() {
                   }}
                 >
                   {/* Digital illustrated portrait of Mostafa */}
-                  <img src={asset('images/avatar.jpg')} alt="" className="h-full w-full object-cover" draggable={false} />
+                  <img src={asset('images/avatar.webp')} alt="" className="h-full w-full object-cover" draggable={false} />
                   {/* One soft light sweep across the icon after it lands */}
                   {!reduce && (
                     <motion.span

@@ -3,6 +3,7 @@
 //   Hero → About → Projects → ChargingDemo → Whiteboard → WebWork → Experience → Skills → Contact → Footer
 // Everything is wrapped in <ThemeProvider> and <LangProvider> so the light/dark
 // and English/Arabic toggles drive the whole tree, and <CanvasBackground> sits behind it all.
+import { lazy, Suspense } from 'react'
 import { ThemeProvider } from '@/lib/theme'
 import { LangProvider, useLang } from '@/i18n/lang'
 import { SplashScreen } from '@/components/SplashScreen'
@@ -11,15 +12,21 @@ import Navbar from '@/components/Navbar'
 import Hero from '@/components/Hero'
 import About from '@/components/About'
 import Projects from '@/components/Projects'
-import ChargingDemo from '@/components/ChargingDemo'
-import Whiteboard from '@/components/Whiteboard'
 import WebWork from '@/components/WebWork'
 import Experience from '@/components/Experience'
 import Skills from '@/components/Skills'
 import Contact from '@/components/Contact'
 import Footer from '@/components/Footer'
-import { CommandPalette } from '@/components/CommandPalette'
-import { RecruiterSummary } from '@/components/RecruiterSummary'
+
+// Code-split: the two interactive demos and the two overlays load in their own
+// chunks right after first render, keeping the initial bundle small. While a
+// demo loads, a placeholder with the same id keeps #demo / #whiteboard links working.
+const ChargingDemo = lazy(() => import('@/components/ChargingDemo'))
+const Whiteboard = lazy(() => import('@/components/Whiteboard'))
+const CommandPalette = lazy(() => import('@/components/CommandPalette').then((m) => ({ default: m.CommandPalette })))
+const RecruiterSummary = lazy(() => import('@/components/RecruiterSummary').then((m) => ({ default: m.RecruiterSummary })))
+
+const placeholder = (id: string) => <section id={id} aria-hidden="true" className="min-h-[900px]" />
 
 /** Keyboard/screen-reader skip link — jumps straight to the content. */
 function SkipLink() {
@@ -52,8 +59,12 @@ export default function App() {
         <Hero />
         <About />
         <Projects />
-        <ChargingDemo />
-        <Whiteboard />
+        <Suspense fallback={placeholder('demo')}>
+          <ChargingDemo />
+        </Suspense>
+        <Suspense fallback={placeholder('whiteboard')}>
+          <Whiteboard />
+        </Suspense>
         <WebWork />
         <Experience />
         <Skills />
@@ -62,8 +73,10 @@ export default function App() {
       <Footer />
 
       {/* Overlays: ⌘K palette and the 60-second recruiter summary */}
-      <CommandPalette />
-      <RecruiterSummary />
+      <Suspense fallback={null}>
+        <CommandPalette />
+        <RecruiterSummary />
+      </Suspense>
       </LangProvider>
     </ThemeProvider>
   )

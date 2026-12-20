@@ -31,7 +31,7 @@ export default function Experience() {
         <div className="overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-sm dark:border-neutral-800 dark:bg-neutral-900/50">
           {/* App listing header */}
           <div className="flex items-center gap-4 border-b border-neutral-200 p-5 sm:p-6 dark:border-neutral-800">
-            <img src={asset('images/avatar.jpg')} alt="" width={64} height={64} className="h-16 w-16 rounded-[18px] object-cover shadow-md ring-1 ring-black/10" />
+            <img src={asset('images/avatar-sm.webp')} alt="" width={64} height={64} className="h-16 w-16 rounded-[18px] object-cover shadow-md ring-1 ring-black/10" />
             <div className="min-w-0 flex-1">
               <p className="truncate text-lg font-bold text-neutral-900 dark:text-white">{profile.name}</p>
               <p className="truncate text-sm text-neutral-500 dark:text-neutral-400">{e.appSubtitle}</p>

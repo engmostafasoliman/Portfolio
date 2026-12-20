@@ -8,7 +8,7 @@ import { useProfile } from '@/i18n/content'
 import { useLang } from '@/i18n/lang'
 import { asset } from '@/lib/utils'
 import { Button } from './ui/Button'
-import { openSummary } from './RecruiterSummary'
+import { openSummary } from '@/lib/overlays'
 
 export default function Hero() {
   const reduce = useReducedMotion()
@@ -119,6 +119,8 @@ export default function Hero() {
               width={320}
               height={384}
               loading="eager"
+              // lowercase HTML attribute: React 18 doesn't know `fetchPriority` yet
+              {...{ fetchpriority: 'high' }}
               className="relative h-80 w-72 rounded-[2rem] object-cover object-top shadow-xl sm:h-96 sm:w-80"
             />
           </motion.div>

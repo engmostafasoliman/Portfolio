@@ -73,7 +73,7 @@ export default function Footer() {
               <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
               <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
             </span>
-            <span className="ms-1 flex-1 font-mono text-[11px] text-neutral-500">~/portfolio — zsh</span>
+            <span className="ms-1 flex-1 font-mono text-[11px] text-neutral-400">~/portfolio — zsh</span>
             <button
               type="button"
               onClick={() => setRun((r) => r + 1)}

@@ -16,7 +16,7 @@ import { LangToggle } from './LangToggle'
 import { ThemeToggle } from './ThemeToggle'
 import { MobileMenu, type NavLink } from './MobileMenu'
 import { LocalStatus } from './LocalStatus'
-import { openPalette } from './CommandPalette'
+import { openPalette } from '@/lib/overlays'
 
 const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
 
@@ -84,7 +84,7 @@ export default function Navbar() {
           className="flex items-center gap-2 font-bold text-neutral-900 dark:text-white"
         >
           <img
-            src={asset('images/avatar.jpg')}
+            src={asset('images/avatar-sm.webp')}
             alt=""
             width={36}
             height={36}

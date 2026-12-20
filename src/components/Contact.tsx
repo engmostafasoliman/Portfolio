@@ -128,7 +128,7 @@ export default function Contact() {
               {/* Chat header */}
               <div className="flex items-center gap-2 border-b border-black/5 bg-white/90 px-3 pb-2.5 pt-11 backdrop-blur dark:border-white/5 dark:bg-[#1f2c34]">
                 <ChevronLeft className="h-5 w-5 text-sky-600 rtl:rotate-180 dark:text-sky-400" aria-hidden="true" />
-                <img src={asset('images/avatar.jpg')} alt="" width={32} height={32} className="h-8 w-8 rounded-full object-cover" />
+                <img src={asset('images/avatar-sm.webp')} alt="" width={32} height={32} className="h-8 w-8 rounded-full object-cover" />
                 <div className="min-w-0 leading-tight">
                   <p className="truncate text-[13px] font-semibold text-neutral-900 dark:text-white">{c.header}</p>
                   <p className={cn('text-[11px]', typing ? 'text-emerald-600 dark:text-emerald-400' : 'text-neutral-500 dark:text-neutral-400')}>

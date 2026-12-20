@@ -10,9 +10,8 @@ import { ArrowUpRight, Download, Linkedin, Mail, MapPin, MessageCircle, Smartpho
 import { useExperience, useProfile, useProjects } from '@/i18n/content'
 import { useLang } from '@/i18n/lang'
 import { asset, cn } from '@/lib/utils'
+import { OPEN_SUMMARY } from '@/lib/overlays'
 
-const OPEN_EVENT = 'portfolio:open-summary'
-export const openSummary = () => window.dispatchEvent(new Event(OPEN_EVENT))
 
 // The stack a hiring manager scans for, in order (all appear in data/skills.ts).
 const CORE_STACK = ['Flutter', 'Dart', 'Clean Architecture', 'Bloc / Cubit', 'Riverpod', 'bloc_test', 'Mockito', 'WebSocket', 'OCPP 1.6J', 'Dio', 'Hive', 'Firebase', 'CI/CD', 'MERN (AI-assisted)', 'TypeScript', 'Next.js 15']
@@ -33,8 +32,8 @@ export function RecruiterSummary() {
       returnFocus.current = document.activeElement as HTMLElement | null
       setOpen(true)
     }
-    window.addEventListener(OPEN_EVENT, onOpen)
-    return () => window.removeEventListener(OPEN_EVENT, onOpen)
+    window.addEventListener(OPEN_SUMMARY, onOpen)
+    return () => window.removeEventListener(OPEN_SUMMARY, onOpen)
   }, [])
 
   useEffect(() => {
@@ -88,7 +87,7 @@ export function RecruiterSummary() {
               <Timer className="h-3.5 w-3.5" aria-hidden="true" /> {r.title}
             </p>
             <div className="mt-4 flex items-center gap-4">
-              <img src={asset('images/avatar.jpg')} alt="" width={64} height={64} className="h-16 w-16 rounded-2xl object-cover ring-2 ring-copper-500/60" />
+              <img src={asset('images/avatar-sm.webp')} alt="" width={64} height={64} className="h-16 w-16 rounded-2xl object-cover ring-2 ring-copper-500/60" />
               <div className="min-w-0">
                 <h2 id="summary-title" className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-white">{profile.name}</h2>
                 <p className="font-medium text-neutral-700 dark:text-neutral-300">{profile.role}</p>

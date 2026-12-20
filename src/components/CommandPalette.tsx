@@ -30,10 +30,8 @@ import { useTheme } from '@/lib/theme'
 import { asset, cn } from '@/lib/utils'
 import { projectCode } from '@/data/code'
 import { openProject } from './Projects'
-import { openSummary } from './RecruiterSummary'
+import { OPEN_PALETTE, openSummary } from '@/lib/overlays'
 
-const OPEN_EVENT = 'portfolio:open-palette'
-export const openPalette = () => window.dispatchEvent(new Event(OPEN_EVENT))
 
 type Group = 'sections' | 'apps' | 'actions'
 type Command = { id: string; group: Group; label: string; keywords: string; icon: LucideIcon; hint?: string; run: () => void }
@@ -79,10 +77,10 @@ export function CommandPalette() {
       }
     }
     window.addEventListener('keydown', onKey)
-    window.addEventListener(OPEN_EVENT, show)
+    window.addEventListener(OPEN_PALETTE, show)
     return () => {
       window.removeEventListener('keydown', onKey)
-      window.removeEventListener(OPEN_EVENT, show)
+      window.removeEventListener(OPEN_PALETTE, show)
     }
   })
 

@@ -35,7 +35,7 @@ export const projects: Project[] = [
       appStore: 'https://apps.apple.com/us/app/easy-touch/id6754902919',
       playStore: 'https://play.google.com/store/apps/details?id=com.easytouch.app',
     },
-    image: 'images/ev-charger-BG.png',
+    image: 'images/ev-charger-BG.webp',
     ar: { description: 'تطبيق السائقين (Flutter) لشبكة شحن سيارات كهربائية، منشور على App Store و Play Store (طوّرت تطبيق الموبايل؛ أما الويب والخادم فبُنيا بشكل منفصل). ينفّذ مسار الشحن الكامل وفق بروتوكول OCPP 1.6J عبر WebSocket، ويحتسب الجلسة حسب الطاقة المستهدفة أو المبلغ المحدّد أو رصيد المحفظة، ويستعيد حالة الجلسة عند انقطاع الاتصال. انتقالات حالات Cubit ومعالِجات OCPP مغطّاة باختبارات bloc_test و Mockito.' },
   },
   {
@@ -47,7 +47,7 @@ export const projects: Project[] = [
     links: {
       playStore: 'https://play.google.com/store/apps/details?id=com.gitmind.tohfiti',
     },
-    image: 'images/tohfiti.png',
+    image: 'images/tohfiti.webp',
     ar: { title: 'تحفة الأطفال', description: 'تطبيق لتعلّم أحكام التجويد يعمل دون إنترنت، مبني على متن تحفة الأطفال ومنشور على Google Play: منهج من الدروس إلى الاختبارات وتتبّع التقدّم، مع تشغيل صوتي وتذكيرات يومية، وواجهة عربية كاملة من اليمين إلى اليسار. معمارية Clean Architecture (طبقات domain / data / presentation لكل ميزة) مع Cubit و get_it، ومكدّس تنقّل مخصّص يعمل بـ Cubit، وبيئة اختبار مخصّصة.' },
   },
   {
@@ -60,7 +60,7 @@ export const projects: Project[] = [
     links: {
       github: 'https://github.com/engmostafasoliman/GitMind',
     },
-    image: 'images/GitMind-Poster.png',
+    image: 'images/GitMind-Poster.webp',
     ar: { description: 'تطبيق Flutter مفتوح المصدر لاستكشاف مستودعاتك على GitHub بالذكاء الاصطناعي: سجّل الدخول بحساب GitHub، واحصل بلمسة واحدة على ملخّص من Gemini لأي مستودع (وظيفته وتقنياته ونقاط قوته وضعفه)، وتحدّث مع مساعد يفهم المستودع. مبني بمعمارية Clean Architecture و Cubit، مع تخزين محلي عبر SQLite، ومعالجة لحدود الطلبات، و80 اختبار وحدة.' },
   },
   {
@@ -122,7 +122,7 @@ export const projects: Project[] = [
     links: {
       playStore: 'https://play.google.com/store/apps/details?id=com.qrapp.qrapp',
     },
-    image: 'images/quarak.jpg',
+    image: 'images/quarak.webp',
     ar: { description: 'مشروع شخصي أعدت بناءه من الصفر ليحلّ محلّ نسخة قديمة على Play Store بنسخة أنظف وأحدث: مسح رموز QR وإنشاؤها بواجهة مُعاد تصميمها. بُني باستخدام Figma Make مع Claude Code.' },
   },
 ]
