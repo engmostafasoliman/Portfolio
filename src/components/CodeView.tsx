@@ -25,7 +25,8 @@ const RULES: [RegExp, string | ((m: string) => string | undefined)][] = [
   [/^[^\s\w'"/@$]+|^\//, 'text-neutral-400'],
 ]
 
-function tokenize(line: string): Token[] {
+/** Split one line of Dart into coloured tokens (also used by About's code view). */
+export function tokenize(line: string): Token[] {
   const out: Token[] = []
   let rest = line
   while (rest) {

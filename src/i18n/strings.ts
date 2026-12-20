@@ -44,6 +44,9 @@ const en = {
   about: {
     eyebrow: 'About',
     title: 'A bit about me',
+    views: 'About view',
+    text: 'Text',
+    code: 'Read as code',
     facts: [
       { label: 'Role', value: 'Software Engineer · Flutter specialist' },
       { label: 'Experience', value: 'Nearly 4 years' },
@@ -155,6 +158,11 @@ const en = {
     subtitle:
       'Seven production sites for Al Manarah Holding Group, built with Next.js 15 — SEO and Google Search Console setup, deployed via cPanel.',
     alt: (name: string) => `${name} website`,
+    hint: 'Hover a site to scroll through the full page.',
+    hintTouch: 'Tap a site to scroll through the full page.',
+    scroll: (name: string) => `Scroll through the ${name} page`,
+    language: 'Site language',
+    open: (name: string) => `Open ${name}`,
   },
   experience: {
     eyebrow: 'Experience',
@@ -273,7 +281,7 @@ const en = {
     weekend: 'Weekend',
     city: 'Abu Dhabi',
   },
-  footer: { built: 'Built with React, Vite & Tailwind CSS.' },
+  footer: { built: 'Built with React, Vite & Tailwind CSS.', log: 'Build log', replay: 'Run the build again' },
 }
 
 export type Strings = typeof en
@@ -318,6 +326,9 @@ const ar: Strings = {
   about: {
     eyebrow: 'نبذة',
     title: 'نبذة عنّي',
+    views: 'طريقة العرض',
+    text: 'نص',
+    code: 'اقرأها ككود',
     facts: [
       { label: 'الدور', value: 'مهندس برمجيات · متخصّص في Flutter' },
       { label: 'الخبرة', value: 'ما يقارب 4 سنوات' },
@@ -429,6 +440,11 @@ const ar: Strings = {
     subtitle:
       'سبعة مواقع منشورة لمجموعة المنارة القابضة، مبنية بـ Next.js 15 — مع تحسين محركات البحث وإعداد Google Search Console، ونشرها عبر cPanel.',
     alt: (name: string) => `موقع ${name}`,
+    hint: 'مرّر المؤشر فوق أي موقع لاستعراض الصفحة كاملة.',
+    hintTouch: 'المس أي موقع لاستعراض الصفحة كاملة.',
+    scroll: (name: string) => `استعراض صفحة ${name}`,
+    language: 'لغة الموقع',
+    open: (name: string) => `فتح ${name}`,
   },
   experience: {
     eyebrow: 'الخبرات',
@@ -547,7 +563,7 @@ const ar: Strings = {
     weekend: 'عطلة نهاية الأسبوع',
     city: 'أبوظبي',
   },
-  footer: { built: 'بُني باستخدام React و Vite و Tailwind CSS.' },
+  footer: { built: 'بُني باستخدام React و Vite و Tailwind CSS.', log: 'سجلّ البناء', replay: 'تشغيل البناء مجددًا' },
 }
 
 export const strings = { en, ar }

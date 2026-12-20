@@ -7,8 +7,11 @@ export type WebProject = {
   url: string
   description?: string
   tags: string[]
-  /** Local path relative to public/ (e.g. 'images/x.jpg') or a full URL. */
+  /** Full-page screenshot (relative to public/), shown scrolling inside a browser frame. */
   image?: string
+  /** Arabic version: its URL and full-page screenshot (bilingual sites only). */
+  arUrl?: string
+  arImage?: string
   /** Arabic description, used when the site is in Arabic. */
   ar?: { description: string }
 }
@@ -26,7 +29,9 @@ export const webWork: WebProject[] = [
     description:
       'Bilingual (AR/EN, full RTL) corporate site for the parent holding group — 16 subsidiaries across contracting, fit-out, IT, automotive, manufacturing, and services, with company, sector, and project pages.',
     tags: ['Next.js 15', 'AR/EN', 'RTL', 'SEO'],
-    image: 'images/almanaraholding.jpg',
+    image: 'images/web/almanaraholding.jpg',
+    arUrl: 'https://almanaraholding.ae/ar/',
+    arImage: 'images/web/almanaraholding-ar.jpg',
     ar: { description: 'موقع مؤسسي ثنائي اللغة (عربي/إنجليزي مع دعم كامل للكتابة من اليمين إلى اليسار) للمجموعة القابضة الأم: 16 شركة تابعة في المقاولات والتشطيبات وتقنية المعلومات والسيارات والتصنيع والخدمات، مع صفحات للشركات والقطاعات والمشاريع.' },
   },
   {
@@ -36,7 +41,9 @@ export const webWork: WebProject[] = [
     description:
       'Bilingual (AR/EN, full RTL) corporate site for a furniture and fit-out contractor — selected projects across healthcare, government, workplace, leisure, education, and hospitality sectors.',
     tags: ['Next.js 15', 'AR/EN', 'RTL', 'SEO'],
-    image: 'images/diamondsword.jpeg',
+    image: 'images/web/diamondsword.jpg',
+    arUrl: 'https://diamondsword.ae/ar/',
+    arImage: 'images/web/diamondsword-ar.jpg',
     ar: { description: 'موقع مؤسسي ثنائي اللغة (عربي/إنجليزي مع دعم كامل لـ RTL) لشركة مقاولات أثاث وتشطيبات داخلية، يعرض مشاريع مختارة في قطاعات الرعاية الصحية والحكومة وبيئات العمل والترفيه والتعليم والضيافة.' },
   },
   {
@@ -46,7 +53,7 @@ export const webWork: WebProject[] = [
     description:
       'Corporate site for a smart-technology systems integrator — AV, IT infrastructure, data centres and ELV/security, plus interactive touch screens and EV charging stations.',
     tags: ['Next.js 15', 'SEO'],
-    image: 'images/easytouch_website.png',
+    image: 'images/web/easytouch.jpg',
     ar: { description: 'موقع مؤسسي لشركة تكامل أنظمة تقنية ذكية: أنظمة الصوت والصورة، والبنية التحتية لتقنية المعلومات، ومراكز البيانات، والأنظمة منخفضة الجهد والأمن، إضافة إلى الشاشات التفاعلية ومحطات شحن السيارات الكهربائية.' },
   },
   {
@@ -56,7 +63,9 @@ export const webWork: WebProject[] = [
     description:
       'Bilingual (AR/EN, full RTL) site for a carpets and flooring supplier — product ranges and custom-design enquiries.',
     tags: ['Next.js 15', 'AR/EN', 'RTL', 'SEO'],
-    image: 'images/fgc.jpg',
+    image: 'images/web/futuregulf.jpg',
+    arUrl: 'https://futuregulf.ae/ar/',
+    arImage: 'images/web/futuregulf-ar.jpg',
     ar: { description: 'موقع ثنائي اللغة (عربي/إنجليزي مع دعم كامل لـ RTL) لمورّد سجّاد وأرضيات، يعرض مجموعات المنتجات وطلبات التصاميم المخصّصة.' },
   },
   {
@@ -66,7 +75,7 @@ export const webWork: WebProject[] = [
     description:
       'Corporate site for a heavy-equipment and construction-logistics supplier — product categories and quote requests.',
     tags: ['Next.js 15', 'SEO'],
-    image: 'images/dyf.png',
+    image: 'images/web/dyfmotors.jpg',
     ar: { description: 'موقع مؤسسي لمورّد معدّات ثقيلة وخدمات لوجستية للإنشاءات، يعرض فئات المنتجات وطلبات عروض الأسعار.' },
   },
   {
@@ -76,7 +85,7 @@ export const webWork: WebProject[] = [
     description:
       'Site for a commercial kitchen and food-service equipment supplier — supply, installation, and commissioning across the UAE.',
     tags: ['Next.js 15', 'SEO'],
-    image: 'images/oxford.png',
+    image: 'images/web/commercialoxford.jpg',
     ar: { description: 'موقع لمورّد معدّات المطابخ التجارية وخدمات الأغذية: التوريد والتركيب والتشغيل في جميع أنحاء الإمارات.' },
   },
   {
@@ -86,7 +95,7 @@ export const webWork: WebProject[] = [
     description:
       'Corporate site for a general contracting firm — services across construction, landscaping, infrastructure, and facility management.',
     tags: ['Next.js 15', 'SEO'],
-    image: 'images/westernbeach.jpg',
+    image: 'images/web/westernbeach.jpg',
     ar: { description: 'موقع مؤسسي لشركة مقاولات عامة، يعرض خدماتها في الإنشاءات وتنسيق الحدائق والبنية التحتية وإدارة المرافق.' },
   },
 ]
