@@ -1,6 +1,8 @@
 // ── Experience data (single source of truth) ────────────────────────────────
 // Work history, newest first; rendered as a vertical timeline.
 // Bullets mirror the CV (public/cv.pdf) verbatim — keep the two in sync.
+export type ReleaseTag = 'new' | 'shipped' | 'improved'
+
 export type Experience = {
   role: string
   company: string
@@ -10,8 +12,10 @@ export type Experience = {
   description?: string
   /** Achievement bullets, matching the CV. */
   bullets?: string[]
+  /** Release-note tag per bullet (same order), shown in the "Version History" view. */
+  tags?: ReleaseTag[]
   /** Arabic versions of the text fields, used when the site is in Arabic. */
-  ar?: Partial<Omit<Experience, 'ar'>>
+  ar?: Partial<Omit<Experience, 'ar' | 'tags'>>
 }
 
 export const experience: Experience[] = [
@@ -20,6 +24,7 @@ export const experience: Experience[] = [
     company: 'Easy Touch IT Solutions (Al Manarah Holding Group)',
     location: 'Abu Dhabi, UAE',
     period: 'Jan 2025 – Present',
+    tags: ['new', 'shipped', 'shipped', 'shipped'],
     bullets: [
       "Own web and mobile for Al Manarah Holding Group. Flutter apps written hands-on; the group's websites built with AI-assisted development on the MERN stack (MongoDB, Express, React, Node.js) with TypeScript, using Claude Code and Cursor. I own requirements, architecture, code review, testing and deployment.",
       'Built the Flutter mobile app for Easy Touch EV charging (driver-facing; the web front end and backend were built separately), live on the App Store and Play Store for a network in its launch phase (first 10 chargers). Implemented the full OCPP 1.6J charging flow over WebSocket — StartTransaction/StopTransaction lifecycle, live MeterValues streaming, connector state transitions (Available → Preparing → Charging → Finishing → Faulted), and Heartbeat-based liveness detection. Designed session billing on top of live meter readings — drivers start by target energy (kWh), target spend, or open-ended against their in-app wallet, with automatic energy/cost conversion and termination at the correct threshold. Built session-state recovery for WebSocket drops mid-charge, reconciling live state instead of losing or duplicating a transaction. Unit-tested the Cubit state transitions and OCPP handlers with bloc_test and Mockito.',
@@ -44,6 +49,7 @@ export const experience: Experience[] = [
     company: 'Esmos Tech',
     location: 'Cairo, Egypt',
     period: 'Feb 2023 – Dec 2024',
+    tags: ['shipped', 'improved', 'new', 'new', 'shipped'],
     description: 'Software outsourcing — delivered client projects for businesses outside Egypt.',
     bullets: [
       'Built Flutter apps across e-commerce, IoT, healthcare, and rental, using Clean Architecture for modularity and testability.',

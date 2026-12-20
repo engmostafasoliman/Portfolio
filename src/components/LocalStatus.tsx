@@ -8,7 +8,8 @@ import { cn } from '@/lib/utils'
 
 const TZ = 'Asia/Dubai'
 
-function readClock() {
+/** Abu Dhabi time (HH:MM) and whether it's working hours, a weekday evening, or the weekend. */
+export function readClock() {
   const now = new Date()
   const parts = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(now)
   const get = (type: string) => parts.find((p) => p.type === type)?.value ?? ''
