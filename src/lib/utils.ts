@@ -13,7 +13,7 @@ export function cn(...inputs: ClassValue[]): string {
 /**
  * Prefix a public asset path with Vite's base URL so it resolves correctly
  * under the GitHub Pages base path (e.g. `/Portfolio/`). Pass paths relative
- * to `public/`, e.g. `asset('images/logo.png')` or `asset('cv.pdf')`.
+ * to `public/`, e.g. `asset('images/avatar.jpg')` or `asset('cv.pdf')`.
  */
 export function asset(path: string): string {
   return `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`
